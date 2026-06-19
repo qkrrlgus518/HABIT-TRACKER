@@ -138,10 +138,25 @@ export default function HabitTrackerPage() {
 
         <section className="px-6 mt-6">
           <Tabs value={currentView} onValueChange={(v) => setCurrentView(v as ViewType)} className="w-full">
-            <TabsList className="grid grid-cols-3 mb-6 bg-card border border-border p-1 rounded-xl shadow-sm">
-              <TabsTrigger value="daily" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">일간</TabsTrigger>
-              <TabsTrigger value="weekly" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">주간</TabsTrigger>
-              <TabsTrigger value="monthly" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">월간</TabsTrigger>
+            <TabsList className="grid grid-cols-3 mb-6 bg-card border border-border p-1 h-11 rounded-xl shadow-sm items-center">
+              <TabsTrigger 
+                value="daily" 
+                className="rounded-lg h-full font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none"
+              >
+                일간
+              </TabsTrigger>
+              <TabsTrigger 
+                value="weekly" 
+                className="rounded-lg h-full font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none"
+              >
+                주간
+              </TabsTrigger>
+              <TabsTrigger 
+                value="monthly" 
+                className="rounded-lg h-full font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none"
+              >
+                월간
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="daily" className="space-y-4 focus-visible:outline-none">
