@@ -32,15 +32,20 @@ export function ProgressDashboard({ progress, completedCount, totalCount, daysSi
         <Progress value={progress} className="h-2.5 bg-background/50" />
         
         <div className="mt-6">
-            <div className="w-full bg-primary rounded-2xl p-3 flex items-center justify-center gap-3 shadow-lg shadow-primary/20">
-                <div className="p-2 bg-background/20 rounded-xl">
-                    <CalendarDays className="w-5 h-5 text-primary-foreground" />
+            <div className="w-full bg-primary rounded-2xl p-4 grid grid-cols-[1fr_auto_1fr] items-center shadow-lg shadow-primary/20">
+                <div className="flex justify-end pr-4">
+                    <div className="p-2 bg-background/20 rounded-xl">
+                        <CalendarDays className="w-5 h-5 text-primary-foreground" />
+                    </div>
                 </div>
                 <div className="text-center">
-                    <p className="text-[9px] uppercase font-black text-primary-foreground/70 tracking-widest mb-0.5">CHALLENGE DAY</p>
-                    <p className="text-lg font-headline font-black text-primary-foreground">
+                    <p className="text-[10px] uppercase font-black text-primary-foreground/70 tracking-widest mb-1">CHALLENGE DAY</p>
+                    <p className="text-lg font-headline font-black text-primary-foreground leading-none">
                         챌린지 <span className="text-2xl text-primary-foreground">{daysSinceStart}</span>일차
                     </p>
+                </div>
+                <div className="pl-4">
+                  {/* Balanced spacer for centering the middle content */}
                 </div>
             </div>
         </div>
