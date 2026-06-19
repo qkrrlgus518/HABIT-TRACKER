@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -10,7 +9,6 @@ export function useHabits() {
   const [logs, setLogs] = useState<HabitLog[]>([]);
   const [nickname, setNickname] = useState<string>("");
   const [motto, setMotto] = useState<string>("");
-  const [theme, setTheme] = useState<string>("blue");
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -18,13 +16,11 @@ export function useHabits() {
     const savedLogs = localStorage.getItem('habitLogs');
     const savedNickname = localStorage.getItem('nickname');
     const savedMotto = localStorage.getItem('motto');
-    const savedTheme = localStorage.getItem('theme');
     
     if (savedHabits) setHabits(JSON.parse(savedHabits));
     if (savedLogs) setLogs(JSON.parse(savedLogs));
     if (savedNickname !== null) setNickname(savedNickname);
     if (savedMotto !== null) setMotto(savedMotto);
-    if (savedTheme) setTheme(savedTheme);
     setIsLoaded(true);
   }, []);
 
@@ -34,9 +30,8 @@ export function useHabits() {
       localStorage.setItem('habitLogs', JSON.stringify(logs));
       localStorage.setItem('nickname', nickname);
       localStorage.setItem('motto', motto);
-      localStorage.setItem('theme', theme);
     }
-  }, [habits, logs, nickname, motto, theme, isLoaded]);
+  }, [habits, logs, nickname, motto, isLoaded]);
 
   const addHabit = (name: string, emoji: string) => {
     const newHabit: Habit = {
@@ -111,10 +106,8 @@ export function useHabits() {
     logs, 
     nickname,
     motto,
-    theme,
     setNickname,
     setMotto,
-    setTheme,
     addHabit, 
     updateHabit,
     deleteHabit, 
