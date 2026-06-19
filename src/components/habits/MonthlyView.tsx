@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo, useState } from "react";
@@ -104,42 +105,46 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
         ))}
       </div>
 
-      <div className="grid grid-cols-7 gap-2">
+      <div className="grid grid-cols-7 gap-x-2 gap-y-4">
         {monthData.map((item, idx) => (
           <div 
             key={idx}
             className={cn(
-              "aspect-square rounded-2xl flex flex-col items-center justify-center relative transition-all border",
-              !item.isCurrentMonth && "opacity-10 border-transparent",
-              item.isCurrentMonth && "border-muted/20",
-              item.isToday && "border-primary bg-secondary/20",
-              item.progress === 100 && item.isCurrentMonth && "glow-perfect"
+              "flex flex-col items-center gap-1 transition-all",
+              !item.isCurrentMonth && "opacity-10 pointer-events-none"
             )}
           >
             <span className={cn(
-              "text-sm font-headline font-black mb-0.5",
-              item.isToday ? "text-primary-foreground" : "text-foreground"
+              "text-[10px] font-headline font-black leading-none",
+              item.isToday ? "text-primary font-black" : "text-muted-foreground"
             )}>
               {format(item.date, 'd')}
             </span>
             
-            {item.isCurrentMonth && habits.length > 0 && (
-                <span className={cn(
-                    "text-[8px] font-black tracking-tighter",
-                    item.progress === 100 ? "text-primary-foreground font-bold" : "text-muted-foreground"
-                )}>
-                    {item.progress}%
-                </span>
-            )}
-            
-            {item.progress === 100 && item.isCurrentMonth && (
-                <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-primary rounded-full shadow-sm" />
-            )}
+            <div className={cn(
+                "w-full aspect-square rounded-xl border flex flex-col items-center justify-center relative",
+                item.isCurrentMonth && "border-muted/20 bg-muted/20",
+                item.isToday && "border-primary bg-secondary/30",
+                item.progress === 100 && item.isCurrentMonth && "glow-perfect"
+            )}>
+                {item.isCurrentMonth && habits.length > 0 && (
+                    <span className={cn(
+                        "text-[9px] font-black tracking-tighter",
+                        item.progress === 100 ? "text-primary font-black" : "text-muted-foreground"
+                    )}>
+                        {item.progress}%
+                    </span>
+                )}
+                
+                {item.progress === 100 && item.isCurrentMonth && (
+                    <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-primary rounded-full shadow-sm" />
+                )}
+            </div>
           </div>
         ))}
       </div>
 
-      <div className="mt-6 pt-6 border-t border-muted/20 flex justify-around">
+      <div className="mt-8 pt-6 border-t border-muted/20 flex justify-around">
         <div className="text-center">
             <p className="text-[10px] font-black text-muted-foreground uppercase mb-1 tracking-wider">전체 습관</p>
             <p className="text-2xl font-headline font-black text-foreground">{habits.length}</p>

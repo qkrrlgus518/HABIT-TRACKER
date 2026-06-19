@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Progress } from "@/components/ui/progress";
@@ -31,14 +32,14 @@ export function ProgressDashboard({ progress, completedCount, totalCount, daysSi
         <Progress value={progress} className="h-2.5 bg-background/50" />
         
         <div className="mt-6">
-            <div className="w-full bg-background/40 rounded-2xl p-3 flex items-center justify-center gap-3 border border-background/20">
-                <div className="p-2 bg-primary rounded-xl shadow-sm transition-colors duration-500">
+            <div className="w-full bg-primary rounded-2xl p-3 flex items-center justify-center gap-3 shadow-lg shadow-primary/20">
+                <div className="p-2 bg-background/20 rounded-xl">
                     <CalendarDays className="w-5 h-5 text-primary-foreground" />
                 </div>
                 <div className="text-center">
-                    <p className="text-[9px] uppercase font-black text-primary-foreground/60 tracking-widest mb-0.5">CHALLENGE DAY</p>
+                    <p className="text-[9px] uppercase font-black text-primary-foreground/70 tracking-widest mb-0.5">CHALLENGE DAY</p>
                     <p className="text-lg font-headline font-black text-primary-foreground">
-                        챌린지 <span className="text-xl text-foreground">{daysSinceStart}</span>일차
+                        챌린지 <span className="text-2xl text-primary-foreground">{daysSinceStart}</span>일차
                     </p>
                 </div>
             </div>
