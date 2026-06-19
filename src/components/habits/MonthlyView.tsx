@@ -96,7 +96,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
           onClick={() => setCurrentMonth(new Date())}
           className="text-xl font-headline font-bold text-foreground hover:text-primary transition-colors"
         >
-          {format(currentMonth, 'yyyy년 M월 d일')}
+          {format(currentMonth, 'yyyy년 M월')}
         </button>
         <Button 
             variant="outline" 
