@@ -20,7 +20,8 @@ import { Label } from "@/components/ui/label";
 export default function HabitTrackerPage() {
   const { 
     habits, logs, addHabit, updateHabit, deleteHabit, toggleHabit, getStreak, 
-    isLoaded, daysSinceStart, startDate, nickname, motto, setNickname, setMotto
+    isLoaded, daysSinceStart, startDate, nickname, motto, setNickname, setMotto,
+    setCustomStartDate
   } = useHabits();
   
   const [currentView, setCurrentView] = useState<ViewType>('daily');
@@ -128,6 +129,8 @@ export default function HabitTrackerPage() {
             completedCount={todayStats.completedCount} 
             totalCount={habits.length}
             daysSinceStart={daysSinceStart}
+            onUpdateStartDate={setCustomStartDate}
+            currentStartDate={format(startDate, 'yyyy-MM-dd')}
           />
         </header>
 
@@ -155,36 +158,29 @@ export default function HabitTrackerPage() {
             </TabsList>
 
             <TabsContent value="daily" className="space-y-4 focus-visible:outline-none">
-              <div className="flex justify-between items-center mb-2 px-2">
-                  <div className="flex items-center gap-2">
-                      <Button 
-                          variant="outline" 
-                          size="icon" 
-                          onClick={() => setSelectedDate(subDays(selectedDate, 1))}
-                          className="h-9 w-9 rounded-xl bg-card border-border shadow-sm"
-                      >
-                          <ChevronLeft className="w-5 h-5 text-foreground" />
-                      </Button>
-                      <h3 className="text-xl font-headline font-bold text-foreground">
-                          {format(selectedDate, 'M/d 습관')}
-                      </h3>
-                      <Button 
-                          variant="outline" 
-                          size="icon" 
-                          onClick={() => setSelectedDate(addDays(selectedDate, 1))}
-                          disabled={!canGoNext}
-                          className="h-9 w-9 rounded-xl bg-card border-border shadow-sm"
-                      >
-                          <ChevronRight className="w-5 h-5 text-foreground" />
-                      </Button>
-                  </div>
+              <div className="flex justify-center items-center gap-4 mb-2">
                   <Button 
-                    variant="outline" 
-                    size="sm" 
-                    onClick={() => setSelectedDate(new Date())}
-                    className="h-7 text-[10px] font-black uppercase tracking-tighter rounded-lg border-border text-muted-foreground hover:bg-muted"
+                      variant="outline" 
+                      size="icon" 
+                      onClick={() => setSelectedDate(subDays(selectedDate, 1))}
+                      className="h-9 w-9 rounded-xl bg-card border-border shadow-sm"
                   >
-                    오늘
+                      <ChevronLeft className="w-5 h-5 text-foreground" />
+                  </Button>
+                  <button 
+                    onClick={() => setSelectedDate(new Date())}
+                    className="text-xl font-headline font-bold text-foreground hover:text-primary transition-colors"
+                  >
+                      {format(selectedDate, 'M/d 습관')}
+                  </button>
+                  <Button 
+                      variant="outline" 
+                      size="icon" 
+                      onClick={() => setSelectedDate(addDays(selectedDate, 1))}
+                      disabled={!canGoNext}
+                      className="h-9 w-9 rounded-xl bg-card border-border shadow-sm"
+                  >
+                      <ChevronRight className="w-5 h-5 text-foreground" />
                   </Button>
               </div>
               
@@ -200,7 +196,7 @@ export default function HabitTrackerPage() {
                       id={habit.id}
                       name={habit.name}
                       emoji={habit.emoji}
-                      streak={getStreak(habit.id)}
+                      streak={getStreak(habit.id, todayStr)}
                       completed={logs.some(l => l.habitId === habit.id && l.date === todayStr)}
                       onToggle={() => toggleHabit(habit.id, todayStr)}
                       onDelete={() => deleteHabit(habit.id)}
