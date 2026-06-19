@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import type { Habit, HabitLog } from '@/lib/types';
-import { differenceInDays, startOfDay, format } from 'date-fns';
+import { differenceInDays, startOfDay, format, subDays, isSameDay } from 'date-fns';
 
 export function useHabits() {
   const [habits, setHabits] = useState<Habit[]>([]);
@@ -64,22 +64,32 @@ export function useHabits() {
   };
 
   const getStreak = (habitId: string) => {
-    let streak = 0;
     const habitLogs = logs
-      .filter(l => l.habitId === habitId)
+      .filter(l => l.habitId === habitId && l.completed)
       .map(l => l.date);
 
+    if (habitLogs.length === 0) return 0;
+
+    let streak = 0;
     let checkDate = new Date();
     const todayStr = format(checkDate, 'yyyy-MM-dd');
+
+    // If today is completed, we start from today.
+    // If not, we check if yesterday was completed. 
+    // If yesterday was missed too, the streak is 0.
     if (!habitLogs.includes(todayStr)) {
-        checkDate.setDate(checkDate.getDate() - 1);
+        checkDate = subDays(checkDate, 1);
+        const yesterdayStr = format(checkDate, 'yyyy-MM-dd');
+        if (!habitLogs.includes(yesterdayStr)) {
+            return 0;
+        }
     }
 
     while (true) {
       const dateStr = format(checkDate, 'yyyy-MM-dd');
       if (habitLogs.includes(dateStr)) {
         streak++;
-        checkDate.setDate(checkDate.getDate() - 1);
+        checkDate = subDays(checkDate, 1);
       } else {
         break;
       }

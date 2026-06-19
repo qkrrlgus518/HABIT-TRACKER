@@ -73,7 +73,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
 
   const getIntensityClass = (progress: number) => {
     if (progress === 0) return "bg-muted/10 border-muted/20 text-muted-foreground";
-    if (progress === 100) return "bg-primary border-primary glow-perfect text-primary-foreground font-black";
+    if (progress === 100) return "glow-perfect";
     if (progress >= 76) return "bg-primary/80 border-primary/30 text-primary-foreground";
     if (progress >= 51) return "bg-primary/60 border-primary/30 text-primary-foreground";
     if (progress >= 26) return "bg-primary/40 border-primary/30 text-foreground";
