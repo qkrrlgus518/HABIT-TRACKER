@@ -72,7 +72,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center px-2">
         <Button 
             variant="outline" 
             size="icon" 
@@ -97,9 +97,9 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
       </div>
 
       <div className="bg-card rounded-3xl p-6 shadow-sm border border-border">
-        <div className="grid grid-cols-7 gap-2 mb-2">
+        <div className="grid grid-cols-7 gap-2 mb-4">
           {weekHeaders.map(day => (
-            <div key={day} className="text-center text-[11px] font-black text-muted-foreground uppercase tracking-widest">
+            <div key={day} className="text-center text-lg font-black text-muted-foreground uppercase tracking-tight">
               {day}
             </div>
           ))}
