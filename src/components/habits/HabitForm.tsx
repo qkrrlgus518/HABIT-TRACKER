@@ -7,12 +7,20 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface HabitFormProps {
   onAdd: (name: string, emoji: string) => void;
 }
 
-const EMOJIS = ["💧", "📖", "🏃", "🧘", "🍎", "💊", "💤", "🧹", "✍️", "🎸", "🌱", "💻"];
+const EMOJIS = [
+  "💧", "📖", "🏃", "🧘", "🍎", "💊", "💤", "🧹", "✍️", "🎸", "🌱", "💻",
+  "☀️", "🍵", "🍳", "🚶", "🚲", "💪", "🥗", "🦷", "🚿", "🧖", "🧼", "🧴",
+  "🧠", "🎨", "🎭", "🎮", "🧩", "🎧", "📸", "🎥", "🧸", "🐶", "🐱", "🦜",
+  "🌸", "🌞", "🌙", "☁️", "🌊", "🔥", "⚡️", "🔋", "💡", "💰", "📈", "🎯",
+  "🧘‍♂️", "🏋️", "🏊", "🏀", "⚽️", "🎾", "🏸", "🧗", "🛹", "⛸", "🎿", "🏄",
+  "📵", "🚱", "🚭", "🧺", "🏠", "🏢", "🏫", "🎒", "👒", "👔", "👗", "👟"
+];
 
 export function HabitForm({ onAdd }: HabitFormProps) {
   const [open, setOpen] = useState(false);
@@ -52,21 +60,23 @@ export function HabitForm({ onAdd }: HabitFormProps) {
             </div>
             <div className="space-y-3">
               <Label>아이콘 선택</Label>
-              <div className="grid grid-cols-6 gap-2">
-                {EMOJIS.map((emoji) => (
-                  <button
-                    key={emoji}
-                    type="button"
-                    onClick={() => setSelectedEmoji(emoji)}
-                    className={cn(
-                      "w-10 h-10 flex items-center justify-center text-xl rounded-lg transition-all",
-                      selectedEmoji === emoji ? "bg-primary scale-110 shadow-sm" : "bg-slate-100 hover:bg-slate-200"
-                    )}
-                  >
-                    {emoji}
-                  </button>
-                ))}
-              </div>
+              <ScrollArea className="h-[200px] w-full rounded-md border p-2">
+                <div className="grid grid-cols-6 gap-2">
+                  {EMOJIS.map((emoji) => (
+                    <button
+                      key={emoji}
+                      type="button"
+                      onClick={() => setSelectedEmoji(emoji)}
+                      className={cn(
+                        "w-10 h-10 flex items-center justify-center text-xl rounded-lg transition-all",
+                        selectedEmoji === emoji ? "bg-primary scale-110 shadow-sm" : "bg-slate-100 hover:bg-slate-200"
+                      )}
+                    >
+                      {emoji}
+                    </button>
+                  ))}
+                </div>
+              </ScrollArea>
             </div>
           </div>
           <DialogFooter>
@@ -80,7 +90,6 @@ export function HabitForm({ onAdd }: HabitFormProps) {
   );
 }
 
-// Utility function used in the component
 function cn(...inputs: any[]) {
     return inputs.filter(Boolean).join(' ');
 }

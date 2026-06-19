@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Calendar, LayoutGrid, BarChart3, Settings } from "lucide-react";
+import { Calendar, LayoutGrid, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ViewType } from "@/lib/types";
 
@@ -14,7 +14,7 @@ export function BottomNav({ currentView, onViewChange }: BottomNavProps) {
   const navItems = [
     { id: 'daily', label: '오늘', icon: LayoutGrid },
     { id: 'weekly', label: '주간', icon: Calendar },
-    { id: 'monthly', label: '통계', icon: BarChart3 },
+    { id: 'monthly', label: '월간', icon: BarChart3 },
   ];
 
   return (

@@ -2,7 +2,7 @@
 "use client";
 
 import { Habit, HabitLog } from "@/lib/types";
-import { format, subDays, startOfWeek, addDays, isSameDay } from "date-fns";
+import { format, startOfWeek, addDays, isSameDay } from "date-fns";
 import { ko } from "date-fns/locale";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,8 @@ interface WeeklyViewProps {
 
 export function WeeklyView({ habits, logs }: WeeklyViewProps) {
   const today = new Date();
-  const weekDays = Array.from({ length: 7 }).map((_, i) => addDays(startOfWeek(today), i));
+  // weekStartsOn: 1 for Monday
+  const weekDays = Array.from({ length: 7 }).map((_, i) => addDays(startOfWeek(today, { weekStartsOn: 1 }), i));
 
   if (habits.length === 0) {
     return (

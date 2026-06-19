@@ -9,6 +9,7 @@ import { ProgressDashboard } from "@/components/habits/ProgressDashboard";
 import { HabitItem } from "@/components/habits/HabitItem";
 import { HabitForm } from "@/components/habits/HabitForm";
 import { WeeklyView } from "@/components/habits/WeeklyView";
+import { MonthlyView } from "@/components/habits/MonthlyView";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import { ViewType } from "@/lib/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -75,7 +76,7 @@ export default function HabitTrackerPage() {
           <TabsList className="grid grid-cols-3 mb-6 bg-white border border-slate-100 p-1 rounded-xl shadow-sm">
             <TabsTrigger value="daily" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">오늘</TabsTrigger>
             <TabsTrigger value="weekly" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">주간</TabsTrigger>
-            <TabsTrigger value="monthly" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">통계</TabsTrigger>
+            <TabsTrigger value="monthly" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">월간</TabsTrigger>
           </TabsList>
 
           <TabsContent value="daily" className="space-y-4 focus-visible:outline-none">
@@ -111,11 +112,7 @@ export default function HabitTrackerPage() {
           </TabsContent>
 
           <TabsContent value="monthly" className="focus-visible:outline-none">
-            <div className="bg-white rounded-3xl p-8 text-center border border-slate-100 shadow-sm">
-                <div className="text-5xl mb-4">🏆</div>
-                <h3 className="text-xl font-headline font-bold mb-2">월간 통계 준비중</h3>
-                <p className="text-muted-foreground">곧 업데이트될 예정입니다. 습관을 계속 유지해주세요!</p>
-            </div>
+            <MonthlyView habits={habits} logs={logs} />
           </TabsContent>
         </Tabs>
       </section>
