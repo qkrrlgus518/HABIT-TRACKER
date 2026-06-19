@@ -1,8 +1,9 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import type { Habit, HabitLog } from '@/lib/types';
+import { differenceInDays, startOfDay } from 'date-fns';
 
 export function useHabits() {
   const [habits, setHabits] = useState<Habit[]>([]);
@@ -57,14 +58,12 @@ export function useHabits() {
 
   const getStreak = (habitId: string) => {
     let streak = 0;
-    const today = new Date();
     const habitLogs = logs
       .filter(l => l.habitId === habitId)
       .map(l => l.date)
       .sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
 
     let currentDate = new Date();
-    // Check if missed today, if so start from yesterday
     const todayStr = currentDate.toISOString().split('T')[0];
     if (!habitLogs.includes(todayStr)) {
         currentDate.setDate(currentDate.getDate() - 1);
@@ -82,5 +81,29 @@ export function useHabits() {
     return streak;
   };
 
-  return { habits, logs, addHabit, deleteHabit, toggleHabit, getStreak, isLoaded };
+  const daysSinceStart = useMemo(() => {
+    if (habits.length === 0) return 0;
+    const earliestHabit = [...habits].sort((a, b) => a.createdAt - b.createdAt)[0];
+    const startDate = startOfDay(new Date(earliestHabit.createdAt));
+    const today = startOfDay(new Date());
+    return differenceInDays(today, startDate) + 1;
+  }, [habits]);
+
+  const startDate = useMemo(() => {
+    if (habits.length === 0) return new Date();
+    const earliestHabit = [...habits].sort((a, b) => a.createdAt - b.createdAt)[0];
+    return new Date(earliestHabit.createdAt);
+  }, [habits]);
+
+  return { 
+    habits, 
+    logs, 
+    addHabit, 
+    deleteHabit, 
+    toggleHabit, 
+    getStreak, 
+    isLoaded,
+    daysSinceStart,
+    startDate
+  };
 }

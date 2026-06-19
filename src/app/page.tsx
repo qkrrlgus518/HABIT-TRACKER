@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { format } from "date-fns";
+import { format, addDays, subDays, isSameDay, isAfter, isBefore, startOfDay, endOfDay, addYears } from "date-fns";
 import { ko } from "date-fns/locale";
 import { useHabits } from "@/hooks/use-habits";
 import { ProgressDashboard } from "@/components/habits/ProgressDashboard";
@@ -14,25 +14,33 @@ import { BottomNav } from "@/components/navigation/BottomNav";
 import { ViewType } from "@/lib/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function HabitTrackerPage() {
-  const { habits, logs, addHabit, deleteHabit, toggleHabit, getStreak, isLoaded } = useHabits();
+  const { habits, logs, addHabit, deleteHabit, toggleHabit, getStreak, isLoaded, daysSinceStart, startDate } = useHabits();
   const [currentView, setCurrentView] = useState<ViewType>('daily');
-  const [todayStr, setTodayStr] = useState("");
+  const [selectedDate, setSelectedDate] = useState(new Date());
 
-  useEffect(() => {
-    setTodayStr(new Date().toISOString().split('T')[0]);
-  }, []);
+  const todayStr = useMemo(() => format(selectedDate, 'yyyy-MM-dd'), [selectedDate]);
 
   const todayStats = useMemo(() => {
     if (habits.length === 0) return { progress: 0, completedCount: 0 };
-    const todayLogs = logs.filter(l => l.date === todayStr);
-    const completedCount = todayLogs.length;
+    const dateLogs = logs.filter(l => l.date === todayStr);
+    const completedCount = dateLogs.length;
     return {
       completedCount,
       progress: (completedCount / habits.length) * 100
     };
   }, [habits, logs, todayStr]);
+
+  const canGoPrev = useMemo(() => {
+    return isAfter(startOfDay(selectedDate), startOfDay(startDate));
+  }, [selectedDate, startDate]);
+
+  const canGoNext = useMemo(() => {
+    return isBefore(endOfDay(selectedDate), endOfDay(addYears(new Date(), 1)));
+  }, [selectedDate]);
 
   if (!isLoaded) {
     return (
@@ -55,8 +63,8 @@ export default function HabitTrackerPage() {
             <h1 className="text-4xl font-headline font-black text-slate-800">
               매일습관
             </h1>
-            <p className="text-muted-foreground font-medium mt-1">
-              {format(new Date(), 'M월 d일 EEEE', { locale: ko })}
+            <p className="text-muted-foreground font-bold mt-1">
+              {format(selectedDate, 'M월 d일 EEEE', { locale: ko })}
             </p>
           </div>
           <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-100 text-2xl">
@@ -67,7 +75,8 @@ export default function HabitTrackerPage() {
         <ProgressDashboard 
           progress={todayStats.progress} 
           completedCount={todayStats.completedCount} 
-          totalCount={habits.length} 
+          totalCount={habits.length}
+          daysSinceStart={daysSinceStart}
         />
       </header>
 
@@ -81,8 +90,30 @@ export default function HabitTrackerPage() {
 
           <TabsContent value="daily" className="space-y-4 focus-visible:outline-none">
             <div className="flex justify-between items-center mb-2">
-                <h3 className="text-xl font-headline font-bold">오늘의 습관</h3>
-                <span className="text-xs font-bold text-muted-foreground bg-slate-100 px-2 py-1 rounded-md uppercase tracking-tighter">Live Tracker</span>
+                <div className="flex items-center gap-2">
+                    <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        onClick={() => setSelectedDate(subDays(selectedDate, 1))}
+                        disabled={!canGoPrev}
+                        className="h-8 w-8 rounded-full bg-white border border-slate-100 shadow-sm"
+                    >
+                        <ChevronLeft className="w-4 h-4" />
+                    </Button>
+                    <h3 className="text-xl font-headline font-bold">
+                        {isSameDay(selectedDate, new Date()) ? '오늘의 습관' : format(selectedDate, 'M/d 습관')}
+                    </h3>
+                    <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        onClick={() => setSelectedDate(addDays(selectedDate, 1))}
+                        disabled={!canGoNext}
+                        className="h-8 w-8 rounded-full bg-white border border-slate-100 shadow-sm"
+                    >
+                        <ChevronRight className="w-4 h-4" />
+                    </Button>
+                </div>
+                <span className="text-xs font-bold text-muted-foreground bg-slate-100 px-2 py-1 rounded-md tracking-tighter">Live Tracker</span>
             </div>
             
             {habits.length === 0 ? (
@@ -108,11 +139,11 @@ export default function HabitTrackerPage() {
           </TabsContent>
 
           <TabsContent value="weekly" className="focus-visible:outline-none">
-            <WeeklyView habits={habits} logs={logs} />
+            <WeeklyView habits={habits} logs={logs} startDate={startDate} />
           </TabsContent>
 
           <TabsContent value="monthly" className="focus-visible:outline-none">
-            <MonthlyView habits={habits} logs={logs} />
+            <MonthlyView habits={habits} logs={logs} startDate={startDate} />
           </TabsContent>
         </Tabs>
       </section>

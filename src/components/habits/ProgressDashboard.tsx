@@ -3,15 +3,16 @@
 
 import { Progress } from "@/components/ui/progress";
 import { Card, CardContent } from "@/components/ui/card";
-import { Flame } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 
 interface ProgressDashboardProps {
   progress: number;
   completedCount: number;
   totalCount: number;
+  daysSinceStart: number;
 }
 
-export function ProgressDashboard({ progress, completedCount, totalCount }: ProgressDashboardProps) {
+export function ProgressDashboard({ progress, completedCount, totalCount, daysSinceStart }: ProgressDashboardProps) {
   return (
     <Card className="border-none shadow-sm bg-primary/20 overflow-hidden">
       <CardContent className="p-6">
@@ -30,23 +31,16 @@ export function ProgressDashboard({ progress, completedCount, totalCount }: Prog
         </div>
         <Progress value={progress} className="h-3 bg-white/50" />
         
-        <div className="mt-6 flex gap-4">
-            <div className="flex-1 bg-white/40 rounded-xl p-3 flex items-center gap-3">
-                <div className="p-2 bg-secondary rounded-lg">
-                    <Flame className="w-5 h-5 text-secondary-foreground" />
+        <div className="mt-6">
+            <div className="w-full bg-white/40 rounded-2xl p-4 flex items-center justify-center gap-3 border border-white/20">
+                <div className="p-2.5 bg-primary rounded-xl shadow-sm">
+                    <CalendarDays className="w-6 h-6 text-primary-foreground" />
                 </div>
-                <div>
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground">최고 스트리크</p>
-                    <p className="text-lg font-headline font-bold">12일</p>
-                </div>
-            </div>
-            <div className="flex-1 bg-white/40 rounded-xl p-3 flex items-center gap-3">
-                <div className="p-2 bg-primary rounded-lg">
-                    <div className="w-5 h-5 flex items-center justify-center font-bold text-primary-foreground">★</div>
-                </div>
-                <div>
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground">누적 완료</p>
-                    <p className="text-lg font-headline font-bold">84회</p>
+                <div className="text-center">
+                    <p className="text-[10px] uppercase font-black text-primary-foreground/60 tracking-widest mb-0.5">CHALLENGE DAY</p>
+                    <p className="text-2xl font-headline font-black text-primary-foreground">
+                        챌린지 <span className="text-3xl text-slate-800">{daysSinceStart}</span>일차
+                    </p>
                 </div>
             </div>
         </div>
