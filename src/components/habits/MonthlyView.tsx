@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
@@ -73,7 +72,6 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
 
   return (
     <div className="space-y-6">
-      {/* Month Navigation Header (Outside of Card) */}
       <div className="flex justify-between items-center">
         <Button 
             variant="outline" 
@@ -98,7 +96,6 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
         </Button>
       </div>
 
-      {/* Calendar Content Card */}
       <div className="bg-card rounded-3xl p-6 shadow-sm border border-border">
         <div className="grid grid-cols-7 gap-2 mb-2">
           {weekHeaders.map(day => (
@@ -124,7 +121,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
                   item.progress === 100 && item.isCurrentMonth && "glow-perfect"
               )}>
                   <span className={cn(
-                    "text-[10px] font-headline font-black leading-none mb-1",
+                    "text-sm font-headline font-black leading-none mb-1",
                     item.isToday ? "text-primary" : "text-muted-foreground"
                   )}>
                     {format(item.date, 'd')}
@@ -147,7 +144,6 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
           ))}
         </div>
 
-        {/* Stats Footer (Inside Card) */}
         <div className="mt-8 pt-6 border-t border-muted/20 flex justify-around">
           <div className="text-center">
               <p className="text-[10px] font-black text-muted-foreground uppercase mb-1 tracking-wider">전체 습관</p>

@@ -43,30 +43,28 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex justify-between items-center mb-6">
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
           <Button 
             variant="outline" 
-            size="sm" 
+            size="icon" 
             onClick={() => setCurrentWeekStart(subWeeks(currentWeekStart, 1))}
             disabled={!canGoPrev}
-            className="flex items-center gap-1 font-bold text-muted-foreground bg-card border-border rounded-xl"
+            className="h-9 w-9 rounded-xl border-border bg-card shadow-sm"
           >
-              <ChevronLeft className="w-4 h-4" />
-              이전
+              <ChevronLeft className="w-5 h-5 text-foreground" />
           </Button>
           <span className="font-headline font-bold text-foreground text-xl">
-            {format(weekDays[0], 'M월 d일')} - {format(weekDays[6], 'M월 d일')}
+            {format(weekDays[0], 'M/d')} - {format(weekDays[6], 'M/d')}
           </span>
           <Button 
             variant="outline" 
-            size="sm" 
+            size="icon" 
             onClick={() => setCurrentWeekStart(addWeeks(currentWeekStart, 1))}
             disabled={!canGoNext}
-            className="flex items-center gap-1 font-bold text-muted-foreground bg-card border-border rounded-xl"
+            className="h-9 w-9 rounded-xl border-border bg-card shadow-sm"
           >
-              다음
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-5 h-5 text-foreground" />
           </Button>
       </div>
 
