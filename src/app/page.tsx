@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, useEffect, useRef } from "react";
@@ -167,11 +166,11 @@ export default function HabitTrackerPage() {
         <header className="p-6 pt-16 pb-2">
           <div className="flex justify-between items-start mb-6">
             <div className="flex-1 min-w-0">
-              <h1 className="text-3xl font-headline font-black text-foreground leading-tight truncate">
+              <h1 className="text-3xl font-headline font-black leading-tight truncate">
                 <span className="inline-block mr-1 text-foreground">
                   {displayNickname}
                 </span>
-                의 매일습관 챌린지
+                <span className="text-foreground">의 매일습관 챌린지</span>
               </h1>
               <p className="text-muted-foreground text-sm font-medium mt-2 italic truncate">
                 " {displayMotto} "

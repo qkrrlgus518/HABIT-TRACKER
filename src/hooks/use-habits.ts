@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -80,6 +79,17 @@ export function useHabits() {
     let streak = 0;
     let checkDate = targetDateStr ? parseISO(targetDateStr) : new Date();
     
+    // Check if the target day was completed
+    const targetDateFormatted = format(checkDate, 'yyyy-MM-dd');
+    if (!habitLogs.includes(targetDateFormatted)) {
+      // If today is not completed, we check if yesterday was completed to keep the streak visual
+      const yesterday = subDays(checkDate, 1);
+      const yesterdayFormatted = format(yesterday, 'yyyy-MM-dd');
+      if (!habitLogs.includes(yesterdayFormatted)) return 0;
+      // If yesterday was completed, we start calculating from yesterday
+      checkDate = yesterday;
+    }
+
     while (true) {
       const dateStr = format(checkDate, 'yyyy-MM-dd');
       if (habitLogs.includes(dateStr)) {
