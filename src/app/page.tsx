@@ -77,6 +77,9 @@ export default function HabitTrackerPage() {
     setEditProfileOpen(false);
   };
 
+  const displayNickname = nickname.trim() || "나";
+  const displayMotto = motto.trim() || "좌우명 입력하기";
+
   if (!isLoaded) {
     return (
       <div className="max-w-lg mx-auto p-6 space-y-6">
@@ -100,10 +103,10 @@ export default function HabitTrackerPage() {
           <div className="flex justify-between items-start mb-6">
             <div className="flex-1 min-w-0">
               <h1 className="text-3xl font-headline font-black text-slate-800 leading-tight truncate">
-                <span className="text-primary-foreground">{nickname}</span>의 매일습관 챌린지
+                <span className="text-primary-foreground">{displayNickname}</span>의 매일습관 챌린지
               </h1>
               <p className="text-muted-foreground text-sm font-medium mt-2 italic truncate">
-                " {motto} "
+                " {displayMotto} "
               </p>
             </div>
             <Dialog open={editProfileOpen} onOpenChange={setEditProfileOpen}>

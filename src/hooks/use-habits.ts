@@ -8,8 +8,8 @@ import { differenceInDays, startOfDay, format } from 'date-fns';
 export function useHabits() {
   const [habits, setHabits] = useState<Habit[]>([]);
   const [logs, setLogs] = useState<HabitLog[]>([]);
-  const [nickname, setNickname] = useState<string>("나");
-  const [motto, setMotto] = useState<string>("어제보다 더 나은 오늘을 위해");
+  const [nickname, setNickname] = useState<string>("");
+  const [motto, setMotto] = useState<string>("");
   const [theme, setTheme] = useState<string>("blue");
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -22,8 +22,8 @@ export function useHabits() {
     
     if (savedHabits) setHabits(JSON.parse(savedHabits));
     if (savedLogs) setLogs(JSON.parse(savedLogs));
-    if (savedNickname) setNickname(savedNickname);
-    if (savedMotto) setMotto(savedMotto);
+    if (savedNickname !== null) setNickname(savedNickname);
+    if (savedMotto !== null) setMotto(savedMotto);
     if (savedTheme) setTheme(savedTheme);
     setIsLoaded(true);
   }, []);
