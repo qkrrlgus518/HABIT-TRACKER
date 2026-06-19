@@ -1,0 +1,11 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "habit-hero",
+      "description": "Clean morning routine background",
+      "imageUrl": "https://picsum.photos/seed/habit1/800/400",
+      "imageHint": "clean routine"
+    }
+  ]
+}
