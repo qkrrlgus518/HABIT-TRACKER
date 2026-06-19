@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from "react";
@@ -49,9 +50,12 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
           >
               <ChevronLeft className="w-5 h-5 text-foreground" />
           </Button>
-          <span className="font-headline font-bold text-foreground text-xl">
-            {format(weekDays[0], 'M/d')} - {format(weekDays[6], 'M/d')}
-          </span>
+          <button 
+            onClick={() => setCurrentWeekStart(startOfWeek(new Date(), { weekStartsOn: 1 }))}
+            className="font-headline font-bold text-foreground text-xl hover:text-primary transition-colors"
+          >
+            {format(weekDays[0], 'yyyy년 M월 d일')}
+          </button>
           <Button 
             variant="outline" 
             size="icon" 

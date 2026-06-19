@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo, useState } from "react";
@@ -74,7 +75,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
   const getIntensityClass = (progress: number) => {
     if (progress === 0) return "bg-muted/10 border-muted/20 text-muted-foreground";
     if (progress === 100) return "glow-perfect";
-    if (progress >= 76) return "bg-primary/80 border-primary/30 text-primary-foreground";
+    if (progress >= 76) return "bg-primary border-primary/30 text-primary-foreground";
     if (progress >= 51) return "bg-primary/60 border-primary/30 text-primary-foreground";
     if (progress >= 26) return "bg-primary/40 border-primary/30 text-foreground";
     return "bg-primary/20 border-primary/30 text-foreground";
@@ -91,9 +92,12 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
         >
             <ChevronLeft className="w-5 h-5 text-foreground" />
         </Button>
-        <h3 className="text-xl font-headline font-bold text-foreground">
-          {format(currentMonth, 'yyyy년 M월', { locale: ko })}
-        </h3>
+        <button 
+          onClick={() => setCurrentMonth(new Date())}
+          className="text-xl font-headline font-bold text-foreground hover:text-primary transition-colors"
+        >
+          {format(currentMonth, 'yyyy년 M월')}
+        </button>
         <Button 
             variant="outline" 
             size="icon" 

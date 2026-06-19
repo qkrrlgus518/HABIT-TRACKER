@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
@@ -81,7 +82,7 @@ export default function HabitTrackerPage() {
           <div className="flex justify-between items-start mb-6">
             <div className="flex-1 min-w-0">
               <h1 className="text-3xl font-headline font-black text-foreground leading-tight truncate">
-                <span className="text-primary drop-shadow-[0_2px_3px_rgba(0,0,0,0.15)] inline-block mr-1">
+                <span className="inline-block mr-1">
                   {displayNickname}
                 </span>
                 의 매일습관 챌린지
@@ -174,7 +175,7 @@ export default function HabitTrackerPage() {
                     onClick={() => setSelectedDate(new Date())}
                     className="text-xl font-headline font-bold text-foreground hover:text-primary transition-colors"
                   >
-                      {format(selectedDate, 'M/d 습관')}
+                      {format(selectedDate, 'yyyy년 M월 d일')}
                   </button>
                   <Button 
                       variant="outline" 
