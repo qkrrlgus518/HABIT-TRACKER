@@ -2,8 +2,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { format, addDays, subDays, isSameDay, isAfter, isBefore, startOfDay, endOfDay, addYears } from "date-fns";
-import { ko } from "date-fns/locale";
+import { format, addDays, subDays, isAfter, isBefore, startOfDay, endOfDay, addYears } from "date-fns";
 import { useHabits } from "@/hooks/use-habits";
 import { ProgressDashboard } from "@/components/habits/ProgressDashboard";
 import { HabitItem } from "@/components/habits/HabitItem";
@@ -93,17 +92,17 @@ export default function HabitTrackerPage() {
 
   return (
     <main className={cn(
-      "max-w-lg mx-auto min-h-screen bg-slate-50/50 pb-28 flex flex-col transition-colors duration-500",
+      "max-w-lg mx-auto min-h-screen bg-slate-50/50 pb-28 flex flex-col transition-all duration-500",
       `theme-${theme}`
     )}>
       <div className="flex-1">
         <header className="p-6 pb-2">
           <div className="flex justify-between items-start mb-6">
-            <div className="flex-1">
-              <h1 className="text-3xl font-headline font-black text-slate-800 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+            <div className="flex-1 min-w-0">
+              <h1 className="text-3xl font-headline font-black text-slate-800 leading-tight truncate">
                 <span className="text-primary-foreground">{nickname}</span>의 매일습관 챌린지
               </h1>
-              <p className="text-muted-foreground text-sm font-medium mt-2 italic">
+              <p className="text-muted-foreground text-sm font-medium mt-2 italic truncate">
                 " {motto} "
               </p>
             </div>
@@ -155,7 +154,7 @@ export default function HabitTrackerPage() {
                     </div>
                   </div>
                 </div>
-                <Button onClick={handleProfileSave} className="w-full bg-primary text-primary-foreground">저장하기</Button>
+                <Button onClick={handleProfileSave} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">저장하기</Button>
               </DialogContent>
             </Dialog>
           </div>

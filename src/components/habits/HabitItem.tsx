@@ -40,7 +40,7 @@ export function HabitItem({
     <div className={cn(
       "group relative flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 habit-item-enter",
       completed 
-        ? "bg-secondary/20 shadow-none border-transparent" 
+        ? "bg-secondary/30 shadow-none border-transparent" 
         : "bg-white shadow-sm border border-slate-100 hover:shadow-md"
     )}>
       <div 
@@ -74,7 +74,7 @@ export function HabitItem({
           onCheckedChange={onToggle}
           className={cn(
             "w-6 h-6 border-2 transition-all duration-300",
-            completed ? "bg-primary border-primary" : "border-slate-200"
+            completed ? "bg-primary border-primary text-primary-foreground" : "border-slate-200"
           )}
         />
         

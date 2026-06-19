@@ -113,7 +113,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
               "aspect-square rounded-2xl flex flex-col items-center justify-center relative transition-all border",
               !item.isCurrentMonth && "opacity-10 border-transparent",
               item.isCurrentMonth && "border-slate-50",
-              item.isToday && "border-primary bg-primary/5",
+              item.isToday && "border-primary bg-secondary/30",
               item.progress === 100 && item.isCurrentMonth && "glow-perfect"
             )}
           >
@@ -127,14 +127,14 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
             {item.isCurrentMonth && habits.length > 0 && (
                 <span className={cn(
                     "text-[8px] font-black tracking-tighter",
-                    item.progress === 100 ? "text-yellow-600" : "text-slate-400"
+                    item.progress === 100 ? "text-primary-foreground font-bold" : "text-slate-400"
                 )}>
                     {item.progress}%
                 </span>
             )}
             
             {item.progress === 100 && item.isCurrentMonth && (
-                <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-yellow-400 rounded-full shadow-[0_0_8px_rgba(234,179,8,1)]" />
+                <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-primary rounded-full shadow-sm" />
             )}
           </div>
         ))}

@@ -18,7 +18,7 @@ export function BottomNav({ currentView, onViewChange }: BottomNavProps) {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md border-t border-slate-100 px-6 py-3 flex justify-between items-center z-40 md:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md border-t border-slate-100 px-6 py-3 flex justify-between items-center z-40 md:hidden transition-colors duration-500">
       {navItems.map((item) => {
         const Icon = item.icon;
         const isActive = currentView === item.id;
@@ -33,7 +33,7 @@ export function BottomNav({ currentView, onViewChange }: BottomNavProps) {
             )}
           >
             <div className={cn(
-              "p-2 rounded-2xl transition-all",
+              "p-2 rounded-2xl transition-all duration-500",
               isActive && "bg-primary scale-110"
             )}>
               <Icon className="w-6 h-6" />

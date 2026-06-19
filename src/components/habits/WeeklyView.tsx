@@ -10,13 +10,6 @@ import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface WeeklyViewProps {
-  habits: Habit[];
-  logs: HabitLog[];
-  startDate: Date;
-}
-
-// 공통 그리드 레이아웃 정의: 아이콘(3rem) + 7일(1fr씩)
 const WEEKLY_GRID_CLASS = "grid grid-cols-[3rem_repeat(7,1fr)] gap-2";
 
 export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
@@ -38,7 +31,7 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
   if (habits.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="text-5xl mb-4">📅</div>
+        <div className="text-5xl mb-4 text-primary">📅</div>
         <p className="text-muted-foreground font-medium">아직 등록된 습관이 없습니다.</p>
       </div>
     );
@@ -72,9 +65,8 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
           </Button>
       </div>
 
-      {/* 날짜 헤더: px-3을 주어 CardContent p-3과 내부 너비를 동일하게 맞춤 */}
       <div className={cn(WEEKLY_GRID_CLASS, "px-3 mb-2")}>
-        <div className="w-12"></div> {/* 아이콘 컬럼 비움 */}
+        <div className="w-12"></div>
         {weekDays.map((day) => (
           <div key={day.toString()} className="text-center flex flex-col items-center justify-center">
             <div className="text-[10px] font-black text-muted-foreground uppercase leading-none mb-1">
@@ -95,12 +87,10 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
           <Card key={habit.id} className="border-none shadow-sm bg-white overflow-hidden rounded-2xl">
             <CardContent className="p-3">
               <div className={cn(WEEKLY_GRID_CLASS, "items-center")}>
-                {/* 아이콘 컬럼 (3rem) */}
                 <div className="text-center text-2xl w-12 flex justify-center items-center h-10">
                   {habit.emoji}
                 </div>
                 
-                {/* 7일 체크박스 컬럼들 */}
                 {weekDays.map((day) => {
                   const dateStr = format(day, 'yyyy-MM-dd');
                   const isCompleted = logs.some(l => l.habitId === habit.id && l.date === dateStr);
@@ -115,7 +105,7 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
                       )}
                     >
                       {isCompleted ? (
-                        <div className="text-sm font-bold">✅</div>
+                        <div className="text-sm font-bold text-primary-foreground">✅</div>
                       ) : (
                         <div className="w-2 h-2 bg-slate-200 rounded-full opacity-50" />
                       )}

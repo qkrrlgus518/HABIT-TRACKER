@@ -14,7 +14,7 @@ interface ProgressDashboardProps {
 
 export function ProgressDashboard({ progress, completedCount, totalCount, daysSinceStart }: ProgressDashboardProps) {
   return (
-    <Card className="border-none shadow-sm bg-primary/20 overflow-hidden">
+    <Card className="border-none shadow-sm bg-primary/20 overflow-hidden transition-colors duration-500">
       <CardContent className="p-6">
         <div className="flex justify-between items-end mb-4">
           <div>
@@ -33,7 +33,7 @@ export function ProgressDashboard({ progress, completedCount, totalCount, daysSi
         
         <div className="mt-6">
             <div className="w-full bg-white/40 rounded-2xl p-3 flex items-center justify-center gap-3 border border-white/20">
-                <div className="p-2 bg-primary rounded-xl shadow-sm">
+                <div className="p-2 bg-primary rounded-xl shadow-sm transition-colors duration-500">
                     <CalendarDays className="w-5 h-5 text-primary-foreground" />
                 </div>
                 <div className="text-center">
