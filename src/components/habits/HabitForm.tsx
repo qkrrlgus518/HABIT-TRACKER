@@ -1,16 +1,20 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Habit } from "@/lib/types";
 
 interface HabitFormProps {
-  onAdd: (name: string, emoji: string) => void;
+  onAdd?: (name: string, emoji: string) => void;
+  onUpdate?: (id: string, name: string, emoji: string) => void;
+  initialHabit?: Habit;
+  trigger?: React.ReactNode;
 }
 
 const EMOJIS = [
@@ -22,30 +26,47 @@ const EMOJIS = [
   "📵", "🚱", "🚭", "🧺", "🏠", "🏢", "🏫", "🎒", "👒", "👔", "👗", "👟"
 ];
 
-export function HabitForm({ onAdd }: HabitFormProps) {
+export function HabitForm({ onAdd, onUpdate, initialHabit, trigger }: HabitFormProps) {
   const [open, setOpen] = useState(false);
-  const [name, setName] = useState("");
-  const [selectedEmoji, setSelectedEmoji] = useState(EMOJIS[0]);
+  const [name, setName] = useState(initialHabit?.name || "");
+  const [selectedEmoji, setSelectedEmoji] = useState(initialHabit?.emoji || EMOJIS[0]);
+
+  useEffect(() => {
+    if (open && initialHabit) {
+      setName(initialHabit.name);
+      setSelectedEmoji(initialHabit.emoji);
+    }
+  }, [open, initialHabit]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    onAdd(name, selectedEmoji);
-    setName("");
+    
+    if (initialHabit && onUpdate) {
+      onUpdate(initialHabit.id, name, selectedEmoji);
+    } else if (onAdd) {
+      onAdd(name, selectedEmoji);
+      setName("");
+      setSelectedEmoji(EMOJIS[0]);
+    }
     setOpen(false);
   };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="fixed bottom-24 right-6 w-14 h-14 rounded-full shadow-lg p-0 bg-primary text-primary-foreground hover:scale-110 transition-transform">
-          <Plus className="w-8 h-8" />
-        </Button>
+        {trigger || (
+          <Button className="fixed bottom-24 right-6 w-14 h-14 rounded-full shadow-lg p-0 bg-primary text-primary-foreground hover:scale-110 transition-transform">
+            <Plus className="w-8 h-8" />
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle className="text-2xl font-headline">새로운 습관 만들기</DialogTitle>
+            <DialogTitle className="text-2xl font-headline">
+              {initialHabit ? "습관 수정하기" : "새로운 습관 만들기"}
+            </DialogTitle>
           </DialogHeader>
           <div className="grid gap-6 py-4">
             <div className="space-y-2">
@@ -81,7 +102,7 @@ export function HabitForm({ onAdd }: HabitFormProps) {
           </div>
           <DialogFooter>
             <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-              습관 추가하기
+              {initialHabit ? "저장하기" : "습관 추가하기"}
             </Button>
           </DialogFooter>
         </form>

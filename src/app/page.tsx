@@ -14,13 +14,24 @@ import { BottomNav } from "@/components/navigation/BottomNav";
 import { ViewType } from "@/lib/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Edit3, User2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 
 export default function HabitTrackerPage() {
-  const { habits, logs, addHabit, deleteHabit, toggleHabit, getStreak, isLoaded, daysSinceStart, startDate } = useHabits();
+  const { 
+    habits, logs, addHabit, updateHabit, deleteHabit, toggleHabit, getStreak, 
+    isLoaded, daysSinceStart, startDate, nickname, motto, setNickname, setMotto 
+  } = useHabits();
+  
   const [currentView, setCurrentView] = useState<ViewType>('daily');
   const [selectedDate, setSelectedDate] = useState(new Date());
+  
+  const [editProfileOpen, setEditProfileOpen] = useState(false);
+  const [tempNickname, setTempNickname] = useState(nickname);
+  const [tempMotto, setTempMotto] = useState(motto);
 
   const todayStr = useMemo(() => format(selectedDate, 'yyyy-MM-dd'), [selectedDate]);
 
@@ -42,6 +53,17 @@ export default function HabitTrackerPage() {
     return isBefore(endOfDay(selectedDate), endOfDay(addYears(new Date(), 1)));
   }, [selectedDate]);
 
+  useEffect(() => {
+    setTempNickname(nickname);
+    setTempMotto(motto);
+  }, [nickname, motto, editProfileOpen]);
+
+  const handleProfileSave = () => {
+    setNickname(tempNickname);
+    setMotto(tempMotto);
+    setEditProfileOpen(false);
+  };
+
   if (!isLoaded) {
     return (
       <div className="max-w-lg mx-auto p-6 space-y-6">
@@ -58,18 +80,49 @@ export default function HabitTrackerPage() {
   return (
     <main className="max-w-lg mx-auto min-h-screen bg-slate-50/50 pb-20">
       <header className="p-6 pb-2">
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <h1 className="text-4xl font-headline font-black text-slate-800">
-              매일습관
+        <div className="flex justify-between items-start mb-6">
+          <div className="flex-1">
+            <h1 className="text-3xl font-headline font-black text-slate-800 leading-tight">
+              <span className="text-primary-foreground">{nickname}</span>의<br/>
+              매일습관 챌린지
             </h1>
-            <p className="text-muted-foreground font-bold mt-1">
-              {format(selectedDate, 'M월 d일 EEEE', { locale: ko })}
+            <p className="text-muted-foreground text-sm font-medium mt-2 italic">
+              " {motto} "
             </p>
           </div>
-          <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-100 text-2xl">
-            ✨
-          </div>
+          <Dialog open={editProfileOpen} onOpenChange={setEditProfileOpen}>
+            <DialogTrigger asChild>
+              <Button variant="ghost" size="icon" className="rounded-full bg-white shadow-sm border border-slate-100">
+                <Edit3 className="w-5 h-5 text-slate-400" />
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px]">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-headline">프로필 설정</DialogTitle>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="space-y-2">
+                  <Label htmlFor="nickname">별명</Label>
+                  <Input 
+                    id="nickname" 
+                    value={tempNickname} 
+                    onChange={(e) => setTempNickname(e.target.value)} 
+                    placeholder="별명을 입력하세요"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="motto">오늘의 문구 (좌우명)</Label>
+                  <Input 
+                    id="motto" 
+                    value={tempMotto} 
+                    onChange={(e) => setTempMotto(e.target.value)} 
+                    placeholder="나를 자극하는 한마디"
+                  />
+                </div>
+              </div>
+              <Button onClick={handleProfileSave} className="w-full bg-primary text-primary-foreground">저장하기</Button>
+            </DialogContent>
+          </Dialog>
         </div>
 
         <ProgressDashboard 
@@ -83,7 +136,7 @@ export default function HabitTrackerPage() {
       <section className="px-6 mt-6">
         <Tabs value={currentView} onValueChange={(v) => setCurrentView(v as ViewType)} className="w-full">
           <TabsList className="grid grid-cols-3 mb-6 bg-white border border-slate-100 p-1 rounded-xl shadow-sm">
-            <TabsTrigger value="daily" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">오늘</TabsTrigger>
+            <TabsTrigger value="daily" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">일간</TabsTrigger>
             <TabsTrigger value="weekly" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">주간</TabsTrigger>
             <TabsTrigger value="monthly" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">월간</TabsTrigger>
           </TabsList>
@@ -101,7 +154,7 @@ export default function HabitTrackerPage() {
                         <ChevronLeft className="w-4 h-4" />
                     </Button>
                     <h3 className="text-xl font-headline font-bold">
-                        {isSameDay(selectedDate, new Date()) ? '오늘의 습관' : format(selectedDate, 'M/d 습관')}
+                        {format(selectedDate, 'M/d 습관')}
                     </h3>
                     <Button 
                         variant="ghost" 
@@ -113,7 +166,14 @@ export default function HabitTrackerPage() {
                         <ChevronRight className="w-4 h-4" />
                     </Button>
                 </div>
-                <span className="text-xs font-bold text-muted-foreground bg-slate-100 px-2 py-1 rounded-md tracking-tighter">Live Tracker</span>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => setSelectedDate(new Date())}
+                  className="h-7 text-[10px] font-black uppercase tracking-tighter rounded-lg border-slate-200"
+                >
+                  오늘
+                </Button>
             </div>
             
             {habits.length === 0 ? (
@@ -132,6 +192,7 @@ export default function HabitTrackerPage() {
                     completed={logs.some(l => l.habitId === habit.id && l.date === todayStr)}
                     onToggle={() => toggleHabit(habit.id, todayStr)}
                     onDelete={() => deleteHabit(habit.id)}
+                    onUpdate={updateHabit}
                   />
                 ))}
               </div>

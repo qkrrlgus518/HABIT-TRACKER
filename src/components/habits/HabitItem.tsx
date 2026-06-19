@@ -3,13 +3,15 @@
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
-import { Flame, MoreHorizontal, Trash2 } from "lucide-react";
+import { Flame, MoreHorizontal, Trash2, Edit2 } from "lucide-react";
 import { 
   DropdownMenu, 
   DropdownMenuContent, 
   DropdownMenuItem, 
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
+import { HabitForm } from "./HabitForm";
+import { Habit } from "@/lib/types";
 
 interface HabitItemProps {
   id: string;
@@ -19,16 +21,21 @@ interface HabitItemProps {
   completed: boolean;
   onToggle: () => void;
   onDelete: () => void;
+  onUpdate: (id: string, name: string, emoji: string) => void;
 }
 
 export function HabitItem({ 
+  id,
   name, 
   emoji, 
   streak, 
   completed, 
   onToggle, 
-  onDelete 
+  onDelete,
+  onUpdate
 }: HabitItemProps) {
+  const habit: Habit = { id, name, emoji, createdAt: 0 };
+
   return (
     <div className={cn(
       "group relative flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 habit-item-enter",
@@ -78,7 +85,17 @@ export function HabitItem({
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={onDelete} className="text-destructive">
+            <HabitForm 
+              initialHabit={habit} 
+              onUpdate={onUpdate}
+              trigger={
+                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                  <Edit2 className="w-4 h-4 mr-2" />
+                  수정하기
+                </DropdownMenuItem>
+              }
+            />
+            <DropdownMenuItem onClick={onDelete} className="text-destructive font-medium">
               <Trash2 className="w-4 h-4 mr-2" />
               삭제하기
             </DropdownMenuItem>

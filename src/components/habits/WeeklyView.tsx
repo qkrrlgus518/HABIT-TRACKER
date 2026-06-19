@@ -91,21 +91,18 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
               <div className="w-10 text-center text-xl shrink-0">{habit.emoji}</div>
               <div className="grid grid-cols-7 gap-1.5 flex-1">
                 {weekDays.map((day) => {
-                  const dateStr = day.toISOString().split('T')[0];
+                  const dateStr = format(day, 'yyyy-MM-dd');
                   const isCompleted = logs.some(l => l.habitId === habit.id && l.date === dateStr);
                   return (
                     <div 
                       key={dateStr}
                       className={cn(
-                        "aspect-square rounded-full flex items-center justify-center transition-all border",
+                        "aspect-square rounded-md flex items-center justify-center transition-all border",
                         isCompleted ? "bg-secondary border-transparent scale-100" : "bg-slate-50 border-slate-100 scale-90"
                       )}
                     >
-                      {isCompleted ? (
-                          <div className="text-[10px]">✅</div>
-                      ) : (
-                          <div className="w-1.5 h-1.5 bg-slate-200 rounded-full" />
-                      )}
+                      {isCompleted && <div className="text-[10px]">✅</div>}
+                      {!isCompleted && <div className="w-1.5 h-1.5 bg-slate-200 rounded-full" />}
                     </div>
                   );
                 })}

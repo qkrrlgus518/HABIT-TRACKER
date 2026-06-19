@@ -44,7 +44,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
     const days = eachDayOfInterval({ start: calendarStart, end: calendarEnd });
     
     return days.map(day => {
-      const dateStr = day.toISOString().split('T')[0];
+      const dateStr = format(day, 'yyyy-MM-dd');
       const dailyLogs = logs.filter(l => l.date === dateStr);
       
       const progress = habits.length > 0 
@@ -148,7 +148,10 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
         <div className="text-center">
             <p className="text-[10px] font-black text-slate-400 uppercase mb-1 tracking-wider">이달의 성공</p>
             <p className="text-2xl font-headline font-black text-slate-800">
-                {logs.filter(l => isSameMonth(new Date(l.date), currentMonth)).length}<span className="text-sm ml-0.5">회</span>
+                {logs.filter(l => {
+                    const d = new Date(l.date);
+                    return d.getMonth() === currentMonth.getMonth() && d.getFullYear() === currentMonth.getFullYear();
+                }).length}<span className="text-sm ml-0.5">회</span>
             </p>
         </div>
       </div>
