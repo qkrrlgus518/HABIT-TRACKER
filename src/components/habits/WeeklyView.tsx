@@ -55,7 +55,7 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
               <ChevronLeft className="w-4 h-4" />
               이전
           </Button>
-          <span className="font-headline font-bold text-foreground bg-card px-4 py-1.5 rounded-full border border-border shadow-sm text-sm">
+          <span className="font-headline font-bold text-foreground text-xl">
             {format(weekDays[0], 'M월 d일')} - {format(weekDays[6], 'M월 d일')}
           </span>
           <Button 

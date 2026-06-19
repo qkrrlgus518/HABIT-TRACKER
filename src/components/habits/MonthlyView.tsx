@@ -82,7 +82,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
         >
             <ChevronLeft className="w-5 h-5 text-foreground" />
         </Button>
-        <h3 className="text-xl font-headline font-black text-foreground">
+        <h3 className="text-xl font-headline font-bold text-foreground">
           {format(currentMonth, 'yyyy년 M월', { locale: ko })}
         </h3>
         <Button 

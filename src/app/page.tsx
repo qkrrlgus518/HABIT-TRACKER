@@ -81,7 +81,7 @@ export default function HabitTrackerPage() {
   return (
     <main className="max-w-lg mx-auto min-h-screen bg-background pb-28 flex flex-col">
       <div className="flex-1">
-        <header className="p-6 pb-2">
+        <header className="p-6 pt-12 pb-2">
           <div className="flex justify-between items-start mb-6">
             <div className="flex-1 min-w-0">
               <h1 className="text-3xl font-headline font-black text-foreground leading-tight truncate">
