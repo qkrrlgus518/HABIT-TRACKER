@@ -18,28 +18,28 @@ export function ProgressDashboard({ progress, completedCount, totalCount, daysSi
       <CardContent className="p-6">
         <div className="flex justify-between items-end mb-4">
           <div>
-            <h2 className="text-3xl font-headline font-bold mb-1">
+            <h2 className="text-xl font-headline font-bold mb-1">
               오늘의 달성률
             </h2>
-            <p className="text-muted-foreground text-sm font-medium">
+            <p className="text-muted-foreground text-xs font-medium">
               {totalCount}개 중 {completedCount}개 완료
             </p>
           </div>
-          <div className="text-4xl font-headline font-black text-primary-foreground/80">
+          <div className="text-2xl font-headline font-black text-primary-foreground/80">
             {Math.round(progress)}%
           </div>
         </div>
-        <Progress value={progress} className="h-3 bg-white/50" />
+        <Progress value={progress} className="h-2.5 bg-white/50" />
         
         <div className="mt-6">
-            <div className="w-full bg-white/40 rounded-2xl p-4 flex items-center justify-center gap-3 border border-white/20">
-                <div className="p-2.5 bg-primary rounded-xl shadow-sm">
-                    <CalendarDays className="w-6 h-6 text-primary-foreground" />
+            <div className="w-full bg-white/40 rounded-2xl p-3 flex items-center justify-center gap-3 border border-white/20">
+                <div className="p-2 bg-primary rounded-xl shadow-sm">
+                    <CalendarDays className="w-5 h-5 text-primary-foreground" />
                 </div>
                 <div className="text-center">
-                    <p className="text-[10px] uppercase font-black text-primary-foreground/60 tracking-widest mb-0.5">CHALLENGE DAY</p>
-                    <p className="text-2xl font-headline font-black text-primary-foreground">
-                        챌린지 <span className="text-3xl text-slate-800">{daysSinceStart}</span>일차
+                    <p className="text-[9px] uppercase font-black text-primary-foreground/60 tracking-widest mb-0.5">CHALLENGE DAY</p>
+                    <p className="text-lg font-headline font-black text-primary-foreground">
+                        챌린지 <span className="text-xl text-slate-800">{daysSinceStart}</span>일차
                     </p>
                 </div>
             </div>

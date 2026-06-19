@@ -83,7 +83,7 @@ export default function HabitTrackerPage() {
         <header className="p-6 pb-2">
           <div className="flex justify-between items-start mb-6">
             <div className="flex-1">
-              <h1 className="text-2xl font-headline font-black text-slate-800 leading-tight">
+              <h1 className="text-3xl font-headline font-black text-slate-800 leading-tight whitespace-nowrap">
                 <span className="text-primary-foreground">{nickname}</span>의 매일습관 챌린지
               </h1>
               <p className="text-muted-foreground text-sm font-medium mt-2 italic">
@@ -92,7 +92,7 @@ export default function HabitTrackerPage() {
             </div>
             <Dialog open={editProfileOpen} onOpenChange={setEditProfileOpen}>
               <DialogTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full bg-white shadow-sm border border-slate-100">
+                <Button variant="ghost" size="icon" className="rounded-full bg-white shadow-sm border border-slate-100 ml-2">
                   <Edit3 className="w-5 h-5 text-slate-400" />
                 </Button>
               </DialogTrigger>
