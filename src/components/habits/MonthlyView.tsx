@@ -96,7 +96,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
           onClick={() => setCurrentMonth(new Date())}
           className="text-xl font-headline font-bold text-foreground hover:text-primary transition-colors"
         >
-          {format(currentMonth, 'yyyy년 M월')}
+          {format(currentMonth, 'yyyy년 M월 d일')}
         </button>
         <Button 
             variant="outline" 
@@ -132,7 +132,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
                   item.isToday && item.progress !== 100 && "border-primary ring-2 ring-primary/20"
               )}>
                   <span className={cn(
-                    "font-headline leading-none mb-1",
+                    "font-headline leading-none mb-1 font-bold",
                     item.progress === 100 ? "text-base" : "text-sm",
                     item.isToday && item.progress !== 100 ? "underline decoration-2" : ""
                   )}>
