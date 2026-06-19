@@ -10,6 +10,7 @@ export function useHabits() {
   const [logs, setLogs] = useState<HabitLog[]>([]);
   const [nickname, setNickname] = useState<string>("나");
   const [motto, setMotto] = useState<string>("어제보다 더 나은 오늘을 위해");
+  const [theme, setTheme] = useState<string>("blue");
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -17,11 +18,13 @@ export function useHabits() {
     const savedLogs = localStorage.getItem('habitLogs');
     const savedNickname = localStorage.getItem('nickname');
     const savedMotto = localStorage.getItem('motto');
+    const savedTheme = localStorage.getItem('theme');
     
     if (savedHabits) setHabits(JSON.parse(savedHabits));
     if (savedLogs) setLogs(JSON.parse(savedLogs));
     if (savedNickname) setNickname(savedNickname);
     if (savedMotto) setMotto(savedMotto);
+    if (savedTheme) setTheme(savedTheme);
     setIsLoaded(true);
   }, []);
 
@@ -31,8 +34,9 @@ export function useHabits() {
       localStorage.setItem('habitLogs', JSON.stringify(logs));
       localStorage.setItem('nickname', nickname);
       localStorage.setItem('motto', motto);
+      localStorage.setItem('theme', theme);
     }
-  }, [habits, logs, nickname, motto, isLoaded]);
+  }, [habits, logs, nickname, motto, theme, isLoaded]);
 
   const addHabit = (name: string, emoji: string) => {
     const newHabit: Habit = {
@@ -71,7 +75,6 @@ export function useHabits() {
       .map(l => l.date);
 
     let checkDate = new Date();
-    // 만약 오늘 아직 안했다면 어제부터 체크 시작
     const todayStr = format(checkDate, 'yyyy-MM-dd');
     if (!habitLogs.includes(todayStr)) {
         checkDate.setDate(checkDate.getDate() - 1);
@@ -108,8 +111,10 @@ export function useHabits() {
     logs, 
     nickname,
     motto,
+    theme,
     setNickname,
     setMotto,
+    setTheme,
     addHabit, 
     updateHabit,
     deleteHabit, 

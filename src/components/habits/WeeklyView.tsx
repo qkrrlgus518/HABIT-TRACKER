@@ -69,14 +69,14 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
           </Button>
       </div>
 
-      <div className="grid grid-cols-8 gap-1 mb-2">
+      <div className="grid grid-cols-[3rem_repeat(7,1fr)] gap-2 mb-2">
         <div className="col-span-1"></div>
         {weekDays.map((day) => (
           <div key={day.toString()} className="text-center">
             <div className="text-[10px] font-black text-muted-foreground uppercase">{format(day, 'E', { locale: ko })}</div>
             <div className={cn(
-                "text-sm font-headline font-bold mt-1 w-6 h-6 flex items-center justify-center mx-auto transition-all",
-                isSameDay(day, new Date()) ? "text-primary-foreground bg-primary rounded-full" : "text-slate-700"
+                "text-sm font-headline font-bold mt-1 w-7 h-7 flex items-center justify-center mx-auto transition-all",
+                isSameDay(day, new Date()) ? "text-primary-foreground bg-primary rounded-full shadow-sm" : "text-slate-700"
             )}>
                 {format(day, 'd')}
             </div>
@@ -87,9 +87,9 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
       <div className="space-y-3">
         {habits.map((habit) => (
           <Card key={habit.id} className="border-none shadow-sm bg-white overflow-hidden rounded-2xl">
-            <CardContent className="p-4 flex items-center gap-2">
-              <div className="w-10 text-center text-xl shrink-0">{habit.emoji}</div>
-              <div className="grid grid-cols-7 gap-1.5 flex-1">
+            <CardContent className="p-3">
+              <div className="grid grid-cols-[3rem_repeat(7,1fr)] gap-2 items-center">
+                <div className="text-center text-xl">{habit.emoji}</div>
                 {weekDays.map((day) => {
                   const dateStr = format(day, 'yyyy-MM-dd');
                   const isCompleted = logs.some(l => l.habitId === habit.id && l.date === dateStr);
@@ -97,12 +97,15 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
                     <div 
                       key={dateStr}
                       className={cn(
-                        "aspect-square rounded-md flex items-center justify-center transition-all border",
-                        isCompleted ? "bg-secondary border-transparent scale-100" : "bg-slate-50 border-slate-100 scale-90"
+                        "aspect-square rounded-lg flex items-center justify-center transition-all border",
+                        isCompleted ? "bg-secondary border-transparent" : "bg-slate-50 border-slate-100"
                       )}
                     >
-                      {isCompleted && <div className="text-[10px]">✅</div>}
-                      {!isCompleted && <div className="w-1.5 h-1.5 bg-slate-200 rounded-full" />}
+                      {isCompleted ? (
+                        <div className="text-xs">✅</div>
+                      ) : (
+                        <div className="w-1.5 h-1.5 bg-slate-200 rounded-full" />
+                      )}
                     </div>
                   );
                 })}

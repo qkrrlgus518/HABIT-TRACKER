@@ -19,11 +19,23 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
+
+const THEMES = [
+  { id: 'red', color: 'bg-[#fecaca]' },
+  { id: 'orange', color: 'bg-[#ffedd5]' },
+  { id: 'yellow', color: 'bg-[#fef9c3]' },
+  { id: 'green', color: 'bg-[#dcfce7]' },
+  { id: 'blue', color: 'bg-[#dbeafe]' },
+  { id: 'indigo', color: 'bg-[#e0e7ff]' },
+  { id: 'purple', color: 'bg-[#f3e8ff]' },
+  { id: 'grey', color: 'bg-[#f3f4f6]' },
+];
 
 export default function HabitTrackerPage() {
   const { 
     habits, logs, addHabit, updateHabit, deleteHabit, toggleHabit, getStreak, 
-    isLoaded, daysSinceStart, startDate, nickname, motto, setNickname, setMotto 
+    isLoaded, daysSinceStart, startDate, nickname, motto, theme, setNickname, setMotto, setTheme 
   } = useHabits();
   
   const [currentView, setCurrentView] = useState<ViewType>('daily');
@@ -32,6 +44,7 @@ export default function HabitTrackerPage() {
   const [editProfileOpen, setEditProfileOpen] = useState(false);
   const [tempNickname, setTempNickname] = useState(nickname);
   const [tempMotto, setTempMotto] = useState(motto);
+  const [tempTheme, setTempTheme] = useState(theme);
 
   const todayStr = useMemo(() => format(selectedDate, 'yyyy-MM-dd'), [selectedDate]);
 
@@ -56,11 +69,13 @@ export default function HabitTrackerPage() {
   useEffect(() => {
     setTempNickname(nickname);
     setTempMotto(motto);
-  }, [nickname, motto, editProfileOpen]);
+    setTempTheme(theme);
+  }, [nickname, motto, theme, editProfileOpen]);
 
   const handleProfileSave = () => {
     setNickname(tempNickname);
     setMotto(tempMotto);
+    setTheme(tempTheme);
     setEditProfileOpen(false);
   };
 
@@ -78,7 +93,10 @@ export default function HabitTrackerPage() {
   }
 
   return (
-    <main className="max-w-lg mx-auto min-h-screen bg-slate-50/50 pb-20 flex flex-col">
+    <main className={cn(
+      "max-w-lg mx-auto min-h-screen bg-slate-50/50 pb-20 flex flex-col transition-colors duration-500",
+      `theme-${theme}`
+    )}>
       <div className="flex-1">
         <header className="p-6 pb-2">
           <div className="flex justify-between items-start mb-6">
@@ -98,7 +116,7 @@ export default function HabitTrackerPage() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                  <DialogTitle className="text-2xl font-headline">프로필 설정</DialogTitle>
+                  <DialogTitle className="text-2xl font-headline">프로필 및 테마 설정</DialogTitle>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                   <div className="space-y-2">
@@ -118,6 +136,22 @@ export default function HabitTrackerPage() {
                       onChange={(e) => setTempMotto(e.target.value)} 
                       placeholder="나를 자극하는 한마디"
                     />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>테마 색상</Label>
+                    <div className="flex flex-wrap gap-3 mt-1">
+                      {THEMES.map((t) => (
+                        <button
+                          key={t.id}
+                          onClick={() => setTempTheme(t.id)}
+                          className={cn(
+                            "w-8 h-8 rounded-full border-2 transition-all",
+                            t.color,
+                            tempTheme === t.id ? "border-slate-800 scale-110 shadow-md" : "border-transparent"
+                          )}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </div>
                 <Button onClick={handleProfileSave} className="w-full bg-primary text-primary-foreground">저장하기</Button>
