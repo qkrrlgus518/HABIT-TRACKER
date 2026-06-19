@@ -16,7 +16,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ChevronLeft, ChevronRight, Edit3, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -94,14 +93,14 @@ export default function HabitTrackerPage() {
 
   return (
     <main className={cn(
-      "max-w-lg mx-auto min-h-screen bg-slate-50/50 pb-20 flex flex-col transition-colors duration-500",
+      "max-w-lg mx-auto min-h-screen bg-slate-50/50 pb-28 flex flex-col transition-colors duration-500",
       `theme-${theme}`
     )}>
       <div className="flex-1">
         <header className="p-6 pb-2">
           <div className="flex justify-between items-start mb-6">
             <div className="flex-1">
-              <h1 className="text-3xl font-headline font-black text-slate-800 leading-tight whitespace-nowrap">
+              <h1 className="text-3xl font-headline font-black text-slate-800 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
                 <span className="text-primary-foreground">{nickname}</span>의 매일습관 챌린지
               </h1>
               <p className="text-muted-foreground text-sm font-medium mt-2 italic">
@@ -110,7 +109,7 @@ export default function HabitTrackerPage() {
             </div>
             <Dialog open={editProfileOpen} onOpenChange={setEditProfileOpen}>
               <DialogTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full bg-white shadow-sm border border-slate-100 ml-2">
+                <Button variant="ghost" size="icon" className="rounded-full bg-white shadow-sm border border-slate-100 ml-2 shrink-0">
                   <Edit3 className="w-5 h-5 text-slate-400" />
                 </Button>
               </DialogTrigger>
@@ -246,7 +245,7 @@ export default function HabitTrackerPage() {
         </section>
       </div>
 
-      <footer className="mt-auto p-8 pt-4 pb-28 text-center space-y-2">
+      <footer className="mt-auto p-8 pt-10 text-center space-y-2">
         <p className="text-[10px] text-slate-400 font-medium tracking-tight">
           Copyright © 2026. 잉여인갼. All rights reserved.
         </p>
