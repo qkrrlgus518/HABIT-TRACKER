@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -9,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Habit } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 interface HabitFormProps {
   onAdd?: (name: string, emoji: string) => void;
@@ -61,27 +61,28 @@ export function HabitForm({ onAdd, onUpdate, initialHabit, trigger }: HabitFormP
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[425px] bg-card border-border">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle className="text-2xl font-headline">
+            <DialogTitle className="text-2xl font-headline text-foreground">
               {initialHabit ? "습관 수정하기" : "새로운 습관 만들기"}
             </DialogTitle>
           </DialogHeader>
           <div className="grid gap-6 py-4">
             <div className="space-y-2">
-              <Label htmlFor="name">습관 이름</Label>
+              <Label htmlFor="name" className="text-foreground">습관 이름</Label>
               <Input 
                 id="name" 
                 placeholder="예: 매일 물 2L 마시기" 
                 value={name} 
                 onChange={(e) => setName(e.target.value)}
                 autoFocus
+                className="bg-background border-input text-foreground"
               />
             </div>
             <div className="space-y-3">
-              <Label>아이콘 선택</Label>
-              <ScrollArea className="h-[200px] w-full rounded-md border p-2">
+              <Label className="text-foreground">아이콘 선택</Label>
+              <ScrollArea className="h-[200px] w-full rounded-md border border-muted p-2 bg-background">
                 <div className="grid grid-cols-6 gap-2">
                   {EMOJIS.map((emoji) => (
                     <button
@@ -90,7 +91,7 @@ export function HabitForm({ onAdd, onUpdate, initialHabit, trigger }: HabitFormP
                       onClick={() => setSelectedEmoji(emoji)}
                       className={cn(
                         "w-10 h-10 flex items-center justify-center text-xl rounded-lg transition-all",
-                        selectedEmoji === emoji ? "bg-primary scale-110 shadow-sm" : "bg-slate-100 hover:bg-slate-200"
+                        selectedEmoji === emoji ? "bg-primary scale-110 shadow-sm" : "bg-muted hover:bg-muted/80"
                       )}
                     >
                       {emoji}
@@ -109,8 +110,4 @@ export function HabitForm({ onAdd, onUpdate, initialHabit, trigger }: HabitFormP
       </DialogContent>
     </Dialog>
   );
-}
-
-function cn(...inputs: any[]) {
-    return inputs.filter(Boolean).join(' ');
 }

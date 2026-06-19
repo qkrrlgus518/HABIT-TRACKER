@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo } from "react";
@@ -11,6 +10,12 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const WEEKLY_GRID_CLASS = "grid grid-cols-[3rem_repeat(7,1fr)] gap-2";
+
+interface WeeklyViewProps {
+  habits: Habit[];
+  logs: HabitLog[];
+  startDate: Date;
+}
 
 export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
   const [currentWeekStart, setCurrentWeekStart] = useState(startOfWeek(new Date(), { weekStartsOn: 1 }));
@@ -41,24 +46,24 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
     <div className="space-y-4">
       <div className="flex justify-between items-center mb-6">
           <Button 
-            variant="ghost" 
+            variant="outline" 
             size="sm" 
             onClick={() => setCurrentWeekStart(subWeeks(currentWeekStart, 1))}
             disabled={!canGoPrev}
-            className="flex items-center gap-1 font-bold text-slate-500 bg-white border border-slate-100 rounded-xl"
+            className="flex items-center gap-1 font-bold text-muted-foreground bg-card border-border rounded-xl"
           >
               <ChevronLeft className="w-4 h-4" />
               이전
           </Button>
-          <span className="font-headline font-bold text-slate-800 bg-white px-4 py-1.5 rounded-full border border-slate-100 shadow-sm text-sm">
+          <span className="font-headline font-bold text-foreground bg-card px-4 py-1.5 rounded-full border border-border shadow-sm text-sm">
             {format(weekDays[0], 'M월 d일')} - {format(weekDays[6], 'M월 d일')}
           </span>
           <Button 
-            variant="ghost" 
+            variant="outline" 
             size="sm" 
             onClick={() => setCurrentWeekStart(addWeeks(currentWeekStart, 1))}
             disabled={!canGoNext}
-            className="flex items-center gap-1 font-bold text-slate-500 bg-white border border-slate-100 rounded-xl"
+            className="flex items-center gap-1 font-bold text-muted-foreground bg-card border-border rounded-xl"
           >
               다음
               <ChevronRight className="w-4 h-4" />
@@ -74,7 +79,7 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
             </div>
             <div className={cn(
                 "text-sm font-headline font-bold w-8 h-8 flex items-center justify-center transition-all rounded-full",
-                isSameDay(day, new Date()) ? "text-primary-foreground bg-primary shadow-sm" : "text-slate-700"
+                isSameDay(day, new Date()) ? "text-primary-foreground bg-primary shadow-sm" : "text-foreground"
             )}>
                 {format(day, 'd')}
             </div>
@@ -84,7 +89,7 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
 
       <div className="space-y-3">
         {habits.map((habit) => (
-          <Card key={habit.id} className="border-none shadow-sm bg-white overflow-hidden rounded-2xl">
+          <Card key={habit.id} className="border-none shadow-sm bg-card overflow-hidden rounded-2xl">
             <CardContent className="p-3">
               <div className={cn(WEEKLY_GRID_CLASS, "items-center")}>
                 <div className="text-center text-2xl w-12 flex justify-center items-center h-10">
@@ -101,13 +106,13 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
                         "aspect-square rounded-xl flex items-center justify-center transition-all border-2",
                         isCompleted 
                           ? "bg-secondary border-transparent shadow-inner" 
-                          : "bg-slate-50 border-slate-100"
+                          : "bg-muted/50 border-muted"
                       )}
                     >
                       {isCompleted ? (
                         <div className="text-sm font-bold text-primary-foreground">✅</div>
                       ) : (
-                        <div className="w-2 h-2 bg-slate-200 rounded-full opacity-50" />
+                        <div className="w-2 h-2 bg-muted rounded-full opacity-50" />
                       )}
                     </div>
                   );

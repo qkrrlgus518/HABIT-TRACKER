@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
@@ -82,7 +81,7 @@ export default function HabitTrackerPage() {
 
   if (!isLoaded) {
     return (
-      <div className="max-w-lg mx-auto p-6 space-y-6">
+      <div className="max-w-lg mx-auto p-6 space-y-6 bg-background min-h-screen">
         <Skeleton className="h-40 w-full rounded-2xl" />
         <div className="space-y-4">
           <Skeleton className="h-20 w-full rounded-2xl" />
@@ -95,14 +94,14 @@ export default function HabitTrackerPage() {
 
   return (
     <main className={cn(
-      "max-w-lg mx-auto min-h-screen bg-slate-50/50 pb-28 flex flex-col transition-all duration-500",
+      "max-w-lg mx-auto min-h-screen bg-background pb-28 flex flex-col transition-all duration-500",
       `theme-${theme}`
     )}>
       <div className="flex-1">
         <header className="p-6 pb-2">
           <div className="flex justify-between items-start mb-6">
             <div className="flex-1 min-w-0">
-              <h1 className="text-3xl font-headline font-black text-slate-800 leading-tight truncate">
+              <h1 className="text-3xl font-headline font-black text-foreground leading-tight truncate">
                 <span className="text-primary-foreground">{displayNickname}</span>의 매일습관 챌린지
               </h1>
               <p className="text-muted-foreground text-sm font-medium mt-2 italic truncate">
@@ -111,37 +110,37 @@ export default function HabitTrackerPage() {
             </div>
             <Dialog open={editProfileOpen} onOpenChange={setEditProfileOpen}>
               <DialogTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full bg-white shadow-sm border border-slate-100 ml-2 shrink-0">
-                  <Edit3 className="w-5 h-5 text-slate-400" />
+                <Button variant="outline" size="icon" className="rounded-full bg-card shadow-sm border-border ml-2 shrink-0">
+                  <Edit3 className="w-5 h-5 text-muted-foreground" />
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[425px]">
+              <DialogContent className="sm:max-w-[425px] bg-card border-border">
                 <DialogHeader>
-                  <DialogTitle className="text-2xl font-headline">프로필 및 테마 설정</DialogTitle>
+                  <DialogTitle className="text-2xl font-headline text-foreground">프로필 및 테마 설정</DialogTitle>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                   <div className="space-y-2">
-                    <Label htmlFor="nickname">별명</Label>
+                    <Label htmlFor="nickname" className="text-foreground">별명</Label>
                     <input 
                       id="nickname"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm text-foreground"
                       value={tempNickname} 
                       onChange={(e) => setTempNickname(e.target.value)} 
                       placeholder="별명을 입력하세요"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="motto">오늘의 문구 (좌우명)</Label>
+                    <Label htmlFor="motto" className="text-foreground">오늘의 문구 (좌우명)</Label>
                     <input 
                       id="motto"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm text-foreground"
                       value={tempMotto} 
                       onChange={(e) => setTempMotto(e.target.value)} 
                       placeholder="나를 자극하는 한마디"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>테마 색상</Label>
+                    <Label className="text-foreground">테마 색상</Label>
                     <div className="flex flex-wrap gap-3 mt-1">
                       {THEMES.map((t) => (
                         <button
@@ -150,7 +149,7 @@ export default function HabitTrackerPage() {
                           className={cn(
                             "w-8 h-8 rounded-full border-2 transition-all",
                             t.color,
-                            tempTheme === t.id ? "border-slate-800 scale-110 shadow-md" : "border-transparent"
+                            tempTheme === t.id ? "border-foreground scale-110 shadow-md" : "border-transparent"
                           )}
                         />
                       ))}
@@ -172,7 +171,7 @@ export default function HabitTrackerPage() {
 
         <section className="px-6 mt-6">
           <Tabs value={currentView} onValueChange={(v) => setCurrentView(v as ViewType)} className="w-full">
-            <TabsList className="grid grid-cols-3 mb-6 bg-white border border-slate-100 p-1 rounded-xl shadow-sm">
+            <TabsList className="grid grid-cols-3 mb-6 bg-card border border-border p-1 rounded-xl shadow-sm">
               <TabsTrigger value="daily" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">일간</TabsTrigger>
               <TabsTrigger value="weekly" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">주간</TabsTrigger>
               <TabsTrigger value="monthly" className="rounded-lg font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">월간</TabsTrigger>
@@ -182,40 +181,40 @@ export default function HabitTrackerPage() {
               <div className="flex justify-between items-center mb-2">
                   <div className="flex items-center gap-2">
                       <Button 
-                          variant="ghost" 
+                          variant="outline" 
                           size="icon" 
                           onClick={() => setSelectedDate(subDays(selectedDate, 1))}
                           disabled={!canGoPrev}
-                          className="h-8 w-8 rounded-full bg-white border border-slate-100 shadow-sm"
+                          className="h-8 w-8 rounded-full bg-card border-border shadow-sm"
                       >
-                          <ChevronLeft className="w-4 h-4" />
+                          <ChevronLeft className="w-4 h-4 text-foreground" />
                       </Button>
-                      <h3 className="text-xl font-headline font-bold">
+                      <h3 className="text-xl font-headline font-bold text-foreground">
                           {format(selectedDate, 'M/d 습관')}
                       </h3>
                       <Button 
-                          variant="ghost" 
+                          variant="outline" 
                           size="icon" 
                           onClick={() => setSelectedDate(addDays(selectedDate, 1))}
                           disabled={!canGoNext}
-                          className="h-8 w-8 rounded-full bg-white border border-slate-100 shadow-sm"
+                          className="h-8 w-8 rounded-full bg-card border-border shadow-sm"
                       >
-                          <ChevronRight className="w-4 h-4" />
+                          <ChevronRight className="w-4 h-4 text-foreground" />
                       </Button>
                   </div>
                   <Button 
                     variant="outline" 
                     size="sm" 
                     onClick={() => setSelectedDate(new Date())}
-                    className="h-7 text-[10px] font-black uppercase tracking-tighter rounded-lg border-slate-200"
+                    className="h-7 text-[10px] font-black uppercase tracking-tighter rounded-lg border-border text-muted-foreground hover:bg-muted"
                   >
                     오늘
                   </Button>
               </div>
               
               {habits.length === 0 ? (
-                <div className="bg-white rounded-3xl p-10 text-center border-2 border-dashed border-slate-200">
-                  <p className="text-slate-400 font-medium mb-4">아직 습관이 없네요.<br/>새로운 도전을 시작해보세요!</p>
+                <div className="bg-card rounded-3xl p-10 text-center border-2 border-dashed border-border">
+                  <p className="text-muted-foreground font-medium mb-4">아직 습관이 없네요.<br/>새로운 도전을 시작해보세요!</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -248,7 +247,7 @@ export default function HabitTrackerPage() {
       </div>
 
       <footer className="mt-auto p-8 pt-10 text-center space-y-2">
-        <p className="text-[10px] text-slate-400 font-medium tracking-tight">
+        <p className="text-[10px] text-muted-foreground font-medium tracking-tight">
           Copyright © 2026. 잉여인갼. All rights reserved.
         </p>
         <div className="flex items-center justify-center gap-1">
@@ -256,7 +255,7 @@ export default function HabitTrackerPage() {
             href="https://www.instagram.com/dream404.gyan" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-slate-400 hover:text-slate-600 transition-colors"
+            className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
           >
             <Instagram className="w-3 h-3" />
             <span className="text-[10px] font-medium uppercase tracking-tighter">문의사항 DM</span>

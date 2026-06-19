@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Calendar, LayoutGrid, BarChart3 } from "lucide-react";
@@ -18,7 +17,7 @@ export function BottomNav({ currentView, onViewChange }: BottomNavProps) {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md border-t border-slate-100 px-6 py-3 flex justify-between items-center z-40 md:hidden transition-colors duration-500">
+    <nav className="fixed bottom-0 left-0 right-0 bg-background/80 backdrop-blur-md border-t border-border px-6 py-3 flex justify-between items-center z-40 md:hidden transition-colors duration-500">
       {navItems.map((item) => {
         const Icon = item.icon;
         const isActive = currentView === item.id;
@@ -29,16 +28,16 @@ export function BottomNav({ currentView, onViewChange }: BottomNavProps) {
             onClick={() => onViewChange(item.id as ViewType)}
             className={cn(
               "flex flex-col items-center gap-1 transition-all duration-300",
-              isActive ? "text-primary-foreground" : "text-slate-400"
+              isActive ? "text-primary-foreground" : "text-muted-foreground"
             )}
           >
             <div className={cn(
               "p-2 rounded-2xl transition-all duration-500",
               isActive && "bg-primary scale-110"
             )}>
-              <Icon className="w-6 h-6" />
+              <Icon className={cn("w-6 h-6", isActive ? "text-primary-foreground" : "text-muted-foreground")} />
             </div>
-            <span className={cn("text-[10px] font-bold uppercase tracking-wider", isActive ? "opacity-100" : "opacity-0")}>
+            <span className={cn("text-[10px] font-bold uppercase tracking-wider", isActive ? "opacity-100 text-foreground" : "opacity-0")}>
               {item.label}
             </span>
           </button>
