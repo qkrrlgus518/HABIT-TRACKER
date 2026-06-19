@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { format, addDays, subDays, isBefore, addYears } from "date-fns";
 import { useHabits } from "@/hooks/use-habits";
 import { ProgressDashboard } from "@/components/habits/ProgressDashboard";
@@ -13,24 +13,31 @@ import { BottomNav } from "@/components/navigation/BottomNav";
 import { ViewType } from "@/lib/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ChevronLeft, ChevronRight, Edit3, Instagram } from "lucide-react";
+import { ChevronLeft, ChevronRight, Edit3, Instagram, Download, Upload, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogDescription } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { Separator } from "@/components/ui/separator";
 
 export default function HabitTrackerPage() {
   const { 
     habits, logs, addHabit, updateHabit, deleteHabit, toggleHabit, getStreak, 
     isLoaded, daysSinceStart, startDate, nickname, motto, setNickname, setMotto,
-    setCustomStartDate
+    setCustomStartDate, restoreData, customStartDate
   } = useHabits();
   
+  const { toast } = useToast();
   const [currentView, setCurrentView] = useState<ViewType>('daily');
   const [selectedDate, setSelectedDate] = useState(new Date());
   
   const [editProfileOpen, setEditProfileOpen] = useState(false);
+  const [restoreConfirmOpen, setRestoreConfirmOpen] = useState(false);
   const [tempNickname, setTempNickname] = useState(nickname);
   const [tempMotto, setTempMotto] = useState(motto);
+  const [pendingRestoreData, setPendingRestoreData] = useState<any>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const todayStr = useMemo(() => format(selectedDate, 'yyyy-MM-dd'), [selectedDate]);
 
@@ -49,8 +56,8 @@ export default function HabitTrackerPage() {
   }, [selectedDate]);
 
   useEffect(() => {
-    setTempNickname(nickname || "나");
-    setTempMotto(motto || "좌우명 입력하기");
+    setTempNickname(nickname || "");
+    setTempMotto(motto || "");
   }, [nickname, motto, editProfileOpen]);
 
   const handleProfileSave = () => {
@@ -59,8 +66,87 @@ export default function HabitTrackerPage() {
     setEditProfileOpen(false);
   };
 
+  const handleBackup = () => {
+    const backupData = {
+      version: "1.0",
+      exportDate: format(new Date(), 'yyyy-MM-dd'),
+      data: {
+        habits,
+        logs,
+        nickname,
+        motto,
+        challengeStartDate: customStartDate
+      }
+    };
+
+    const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `habit-backup-${format(new Date(), 'yyyy-MM-dd')}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    toast({
+      title: "백업 완료",
+      description: "데이터가 성공적으로 백업되었습니다.",
+    });
+  };
+
+  const handleRestoreClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const json = JSON.parse(event.target?.result as string);
+        if (json.version && json.data) {
+          setPendingRestoreData(json.data);
+          setRestoreConfirmOpen(true);
+        } else {
+          throw new Error("Invalid format");
+        }
+      } catch (err) {
+        toast({
+          variant: "destructive",
+          title: "복원 실패",
+          description: "올바른 백업 파일 형식이 아닙니다.",
+        });
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  };
+
+  const executeRestore = () => {
+    if (pendingRestoreData) {
+      restoreData(pendingRestoreData);
+      setRestoreConfirmOpen(false);
+      setPendingRestoreData(null);
+      setEditProfileOpen(false);
+      toast({
+        title: "복원 완료",
+        description: "데이터가 성공적으로 복원되었습니다.",
+      });
+    }
+  };
+
   const displayNickname = nickname.trim() || "나";
   const displayMotto = motto.trim() || "좌우명 입력하기";
+
+  const handleDateClick = () => {
+    setSelectedDate(new Date());
+    toast({
+      description: "오늘 날짜로 돌아왔습니다.",
+    });
+  };
 
   if (!isLoaded) {
     return (
@@ -82,7 +168,7 @@ export default function HabitTrackerPage() {
           <div className="flex justify-between items-start mb-6">
             <div className="flex-1 min-w-0">
               <h1 className="text-3xl font-headline font-black text-foreground leading-tight truncate">
-                <span className="inline-block mr-1">
+                <span className="inline-block mr-1 text-foreground">
                   {displayNickname}
                 </span>
                 의 매일습관 챌린지
@@ -99,31 +185,60 @@ export default function HabitTrackerPage() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[425px] bg-card border-border">
                 <DialogHeader>
-                  <DialogTitle className="text-2xl font-headline text-foreground">프로필 설정</DialogTitle>
+                  <DialogTitle className="text-2xl font-headline text-foreground">설정</DialogTitle>
+                  <DialogDescription>프로필과 데이터를 관리할 수 있습니다.</DialogDescription>
                 </DialogHeader>
-                <div className="grid gap-4 py-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="nickname" className="text-foreground">별명</Label>
-                    <input 
-                      id="nickname"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm text-foreground"
-                      value={tempNickname} 
-                      onChange={(e) => setTempNickname(e.target.value)} 
-                      placeholder="별명을 입력하세요"
-                    />
+                <div className="grid gap-6 py-4">
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="nickname" className="text-foreground">별명</Label>
+                      <input 
+                        id="nickname"
+                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm text-foreground"
+                        value={tempNickname} 
+                        onChange={(e) => setTempNickname(e.target.value)} 
+                        placeholder="별명을 입력하세요"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="motto" className="text-foreground">오늘의 문구 (좌우명)</Label>
+                      <input 
+                        id="motto"
+                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm text-foreground"
+                        value={tempMotto} 
+                        onChange={(e) => setTempMotto(e.target.value)} 
+                        placeholder="나를 자극하는 한마디"
+                      />
+                    </div>
+                    <Button onClick={handleProfileSave} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">저장하기</Button>
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="motto" className="text-foreground">오늘의 문구 (좌우명)</Label>
+
+                  <Separator />
+
+                  <div className="space-y-3">
+                    <Label className="text-foreground flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 text-muted-foreground" />
+                      데이터 관리
+                    </Label>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Button variant="outline" onClick={handleBackup} className="flex items-center gap-2 border-border text-foreground hover:bg-muted">
+                        <Download className="w-4 h-4" />
+                        데이터 백업
+                      </Button>
+                      <Button variant="outline" onClick={handleRestoreClick} className="flex items-center gap-2 border-border text-foreground hover:bg-muted">
+                        <Upload className="w-4 h-4" />
+                        데이터 복원
+                      </Button>
+                    </div>
                     <input 
-                      id="motto"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm text-foreground"
-                      value={tempMotto} 
-                      onChange={(e) => setTempMotto(e.target.value)} 
-                      placeholder="나를 자극하는 한마디"
+                      type="file" 
+                      ref={fileInputRef} 
+                      className="hidden" 
+                      accept=".json" 
+                      onChange={handleFileChange}
                     />
                   </div>
                 </div>
-                <Button onClick={handleProfileSave} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">저장하기</Button>
               </DialogContent>
             </Dialog>
           </div>
@@ -162,7 +277,7 @@ export default function HabitTrackerPage() {
             </TabsList>
 
             <TabsContent value="daily" className="space-y-4 focus-visible:outline-none">
-              <div className="flex justify-between items-center px-2 mb-2">
+              <div className="flex justify-between items-center px-2 mb-4">
                   <Button 
                       variant="outline" 
                       size="icon" 
@@ -172,10 +287,10 @@ export default function HabitTrackerPage() {
                       <ChevronLeft className="w-5 h-5 text-foreground" />
                   </Button>
                   <button 
-                    onClick={() => setSelectedDate(new Date())}
+                    onClick={handleDateClick}
                     className="text-xl font-headline font-bold text-foreground hover:text-primary transition-colors"
                   >
-                      {format(selectedDate, 'yyyy년 M월 d일')}
+                      {format(selectedDate, 'yyyy년 MM월 dd일')}
                   </button>
                   <Button 
                       variant="outline" 
@@ -212,11 +327,11 @@ export default function HabitTrackerPage() {
             </TabsContent>
 
             <TabsContent value="weekly" className="focus-visible:outline-none">
-              <WeeklyView habits={habits} logs={logs} startDate={startDate} />
+              <WeeklyView habits={habits} logs={logs} startDate={startDate} onDateClick={handleDateClick} />
             </TabsContent>
 
             <TabsContent value="monthly" className="focus-visible:outline-none">
-              <MonthlyView habits={habits} logs={logs} startDate={startDate} />
+              <MonthlyView habits={habits} logs={logs} startDate={startDate} onDateClick={handleDateClick} />
             </TabsContent>
           </Tabs>
         </section>
@@ -241,6 +356,21 @@ export default function HabitTrackerPage() {
 
       <HabitForm onAdd={addHabit} currentHabitCount={habits.length} />
       <BottomNav currentView={currentView} onViewChange={setCurrentView} />
+
+      <AlertDialog open={restoreConfirmOpen} onOpenChange={setRestoreConfirmOpen}>
+        <AlertDialogContent className="bg-card border-border">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-foreground">데이터 복원 확인</AlertDialogTitle>
+            <AlertDialogDescription className="text-muted-foreground">
+              현재 데이터가 모두 덮어쓰기 됩니다. <br/>정말 복원하시겠습니까?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="bg-background text-foreground border-border hover:bg-muted">취소</AlertDialogCancel>
+            <AlertDialogAction onClick={executeRestore} className="bg-primary text-primary-foreground hover:bg-primary/90">복원하기</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </main>
   );
 }

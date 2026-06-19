@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -69,7 +70,6 @@ export function useHabits() {
     });
   };
 
-  // 기준 날짜(targetDateStr)로부터 역산하여 연속 달성 일수 계산
   const getStreak = (habitId: string, targetDateStr?: string) => {
     const habitLogs = logs
       .filter(l => l.habitId === habitId && l.completed)
@@ -79,9 +79,6 @@ export function useHabits() {
 
     let streak = 0;
     let checkDate = targetDateStr ? parseISO(targetDateStr) : new Date();
-    
-    // 만약 기준 날짜가 로그에 없다면 스트릭은 0 (혹은 이전 완료일부터 시작하고 싶다면 로직 수정 가능)
-    // 현재 요구사항은 "표시된 날짜 기준으로 계산"이므로 해당 날짜가 실패면 0으로 시작하는 것이 직관적입니다.
     
     while (true) {
       const dateStr = format(checkDate, 'yyyy-MM-dd');
@@ -95,11 +92,19 @@ export function useHabits() {
     return streak;
   };
 
+  const restoreData = (data: any) => {
+    if (data.habits) setHabits(data.habits);
+    if (data.logs) setLogs(data.logs);
+    if (data.nickname !== undefined) setNickname(data.nickname);
+    if (data.motto !== undefined) setMotto(data.motto);
+    if (data.challengeStartDate !== undefined) setCustomStartDate(data.challengeStartDate);
+  };
+
   const startDate = useMemo(() => {
     if (customStartDate) return parseISO(customStartDate);
     if (habits.length === 0) return new Date();
     const earliestHabit = [...habits].sort((a, b) => a.createdAt - b.createdAt)[0];
-    return new Date(earliestHabit.createdAt);
+    return earliestHabit ? new Date(earliestHabit.createdAt) : new Date();
   }, [habits, customStartDate]);
 
   const daysSinceStart = useMemo(() => {
@@ -122,6 +127,7 @@ export function useHabits() {
     deleteHabit, 
     toggleHabit, 
     getStreak, 
+    restoreData,
     isLoaded,
     daysSinceStart,
     startDate

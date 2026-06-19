@@ -16,9 +16,10 @@ interface WeeklyViewProps {
   habits: Habit[];
   logs: HabitLog[];
   startDate: Date;
+  onDateClick?: () => void;
 }
 
-export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
+export function WeeklyView({ habits, logs, startDate, onDateClick }: WeeklyViewProps) {
   const [currentWeekStart, setCurrentWeekStart] = useState(startOfWeek(new Date(), { weekStartsOn: 1 }));
 
   const weekDays = useMemo(() => {
@@ -41,7 +42,7 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center px-2">
+      <div className="flex justify-between items-center px-2 mb-4">
           <Button 
             variant="outline" 
             size="icon" 
@@ -51,10 +52,10 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
               <ChevronLeft className="w-5 h-5 text-foreground" />
           </Button>
           <button 
-            onClick={() => setCurrentWeekStart(startOfWeek(new Date(), { weekStartsOn: 1 }))}
+            onClick={onDateClick}
             className="font-headline font-bold text-foreground text-xl hover:text-primary transition-colors"
           >
-            {format(weekDays[0], 'M월 d일')} ~ {format(weekDays[6], 'M월 d일')}
+            {format(weekDays[0], 'MM월 dd일')} ~ {format(weekDays[6], 'MM월 dd일')}
           </button>
           <Button 
             variant="outline" 

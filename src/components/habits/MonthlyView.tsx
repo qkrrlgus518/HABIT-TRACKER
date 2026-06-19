@@ -14,7 +14,6 @@ import {
   addMonths,
   subMonths,
 } from "date-fns";
-import { ko } from "date-fns/locale";
 import { Habit, HabitLog } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -24,9 +23,10 @@ interface MonthlyViewProps {
   habits: Habit[];
   logs: HabitLog[];
   startDate: Date;
+  onDateClick?: () => void;
 }
 
-export function MonthlyView({ habits, logs, startDate: challengeStartDate }: MonthlyViewProps) {
+export function MonthlyView({ habits, logs, startDate: challengeStartDate, onDateClick }: MonthlyViewProps) {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   
   const monthData = useMemo(() => {
@@ -93,10 +93,10 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
             <ChevronLeft className="w-5 h-5 text-foreground" />
         </Button>
         <button 
-          onClick={() => setCurrentMonth(new Date())}
+          onClick={onDateClick}
           className="text-xl font-headline font-bold text-foreground hover:text-primary transition-colors"
         >
-          {format(currentMonth, 'yyyy년 M월')}
+          {format(currentMonth, 'yyyy년 MM월')}
         </button>
         <Button 
             variant="outline" 
@@ -109,7 +109,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
       </div>
 
       <div className="bg-card rounded-3xl p-6 shadow-sm border border-border">
-        <div className="grid grid-cols-7 gap-2 mb-4">
+        <div className="grid grid-cols-7 gap-2 mb-6">
           {weekHeaders.map(day => (
             <div key={day} className="text-center text-lg font-black text-muted-foreground uppercase tracking-tight">
               {day}
