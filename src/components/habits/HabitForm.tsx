@@ -65,7 +65,7 @@ export function HabitForm({ onAdd, onUpdate, initialHabit, trigger, currentHabit
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         {trigger || (
-          <Button className="fixed bottom-24 right-6 w-14 h-14 rounded-full shadow-lg p-0 bg-primary text-primary-foreground hover:scale-110 transition-transform">
+          <Button className="fixed bottom-8 right-6 w-14 h-14 rounded-full shadow-lg p-0 bg-primary text-primary-foreground hover:scale-110 transition-transform">
             <Plus className="w-8 h-8" />
           </Button>
         )}

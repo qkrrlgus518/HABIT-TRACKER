@@ -21,7 +21,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" as="style" crossOrigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
       </head>
-      <body className="font-body antialiased selection:bg-primary selection:text-primary-foreground min-h-screen pb-24 md:pb-0">
+      <body className="font-body antialiased selection:bg-primary selection:text-primary-foreground min-h-screen">
         {children}
         <Toaster />
       </body>

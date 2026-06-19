@@ -8,7 +8,6 @@ import { HabitItem } from "@/components/habits/HabitItem";
 import { HabitForm } from "@/components/habits/HabitForm";
 import { WeeklyView } from "@/components/habits/WeeklyView";
 import { MonthlyView } from "@/components/habits/MonthlyView";
-import { BottomNav } from "@/components/navigation/BottomNav";
 import { ViewType } from "@/lib/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -161,7 +160,7 @@ export default function HabitTrackerPage() {
   }
 
   return (
-    <main className="max-w-lg mx-auto min-h-screen bg-background pb-28 flex flex-col">
+    <main className="max-w-lg mx-auto min-h-screen bg-background pb-10 flex flex-col">
       <div className="flex-1">
         <header className="p-6 pt-16 pb-2">
           <div className="flex justify-between items-start mb-6">
@@ -354,7 +353,6 @@ export default function HabitTrackerPage() {
       </footer>
 
       <HabitForm onAdd={addHabit} currentHabitCount={habits.length} />
-      <BottomNav currentView={currentView} onViewChange={setCurrentView} />
 
       <AlertDialog open={restoreConfirmOpen} onOpenChange={setRestoreConfirmOpen}>
         <AlertDialogContent className="bg-card border-border">
