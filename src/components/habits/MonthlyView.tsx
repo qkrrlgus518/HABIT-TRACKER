@@ -114,19 +114,19 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
               !item.isCurrentMonth && "opacity-10 pointer-events-none"
             )}
           >
-            <span className={cn(
-              "text-[10px] font-headline font-black leading-none",
-              item.isToday ? "text-primary font-black" : "text-muted-foreground"
-            )}>
-              {format(item.date, 'd')}
-            </span>
-            
             <div className={cn(
                 "w-full aspect-square rounded-xl border flex flex-col items-center justify-center relative",
                 item.isCurrentMonth && "border-muted/20 bg-muted/20",
                 item.isToday && "border-primary bg-secondary/30",
                 item.progress === 100 && item.isCurrentMonth && "glow-perfect"
             )}>
+                <span className={cn(
+                  "text-[10px] font-headline font-black leading-none mb-1",
+                  item.isToday ? "text-primary" : "text-muted-foreground"
+                )}>
+                  {format(item.date, 'd')}
+                </span>
+                
                 {item.isCurrentMonth && habits.length > 0 && (
                     <span className={cn(
                         "text-[9px] font-black tracking-tighter",
