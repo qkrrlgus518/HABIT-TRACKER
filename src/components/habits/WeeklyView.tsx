@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo } from "react";
@@ -31,6 +30,11 @@ export function WeeklyView({ habits, logs, startDate, onDateClick }: WeeklyViewP
     return isBefore(currentWeekStart, limit);
   }, [currentWeekStart]);
 
+  const handleResetToToday = () => {
+    setCurrentWeekStart(startOfWeek(new Date(), { weekStartsOn: 1 }));
+    if (onDateClick) onDateClick();
+  };
+
   if (habits.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
@@ -52,7 +56,7 @@ export function WeeklyView({ habits, logs, startDate, onDateClick }: WeeklyViewP
               <ChevronLeft className="w-5 h-5 text-foreground" />
           </Button>
           <button 
-            onClick={onDateClick}
+            onClick={handleResetToToday}
             className="font-headline font-bold text-foreground text-xl hover:text-primary transition-colors"
           >
             {format(weekDays[0], 'MM월 dd일')} ~ {format(weekDays[6], 'MM월 dd일')}

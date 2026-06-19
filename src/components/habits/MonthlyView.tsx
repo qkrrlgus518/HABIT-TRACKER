@@ -69,6 +69,11 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate, onDat
     }, 0);
   }, [habits, logs, currentMonth]);
 
+  const handleResetToToday = () => {
+    setCurrentMonth(new Date());
+    if (onDateClick) onDateClick();
+  };
+
   const weekHeaders = ["월", "화", "수", "목", "금", "토", "일"];
 
   const getIntensityClass = (progress: number) => {
@@ -92,7 +97,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate, onDat
             <ChevronLeft className="w-5 h-5 text-foreground" />
         </Button>
         <button 
-          onClick={onDateClick}
+          onClick={handleResetToToday}
           className="text-xl font-headline font-bold text-foreground hover:text-primary transition-colors"
         >
           {format(currentMonth, 'yyyy년 MM월')}
