@@ -212,7 +212,7 @@ export default function HabitTrackerPage() {
 
       <footer className="mt-auto p-8 pt-4 pb-28 text-center space-y-2">
         <p className="text-[10px] text-slate-400 font-medium tracking-tight">
-          Copyright © 2024. 잉여인갼. All rights reserved.
+          Copyright © 2026. 잉여인갼. All rights reserved.
         </p>
         <div className="flex items-center justify-center gap-1">
           <a 
