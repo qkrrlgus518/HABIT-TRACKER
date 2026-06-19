@@ -77,13 +77,14 @@
 }
 
 @keyframes glow {
-  0% { box-shadow: 0 0 5px hsla(var(--primary), 0.2); }
-  50% { box-shadow: 0 0 20px hsla(var(--primary), 0.6); }
-  100% { box-shadow: 0 0 5px hsla(var(--primary), 0.2); }
+  0% { box-shadow: 0 0 5px hsla(var(--primary), 0.3); }
+  50% { box-shadow: 0 0 15px hsla(var(--primary), 0.7); }
+  100% { box-shadow: 0 0 5px hsla(var(--primary), 0.3); }
 }
 
 .glow-perfect {
   animation: glow 2s infinite ease-in-out;
-  border-color: hsla(var(--primary), 0.5) !important;
-  background: linear-gradient(135deg, #fff, hsla(var(--secondary), 0.5)) !important;
+  border-color: hsl(var(--primary)) !important;
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
 }

@@ -12,8 +12,6 @@ import {
   endOfWeek,
   addMonths,
   subMonths,
-  isBefore,
-  addYears
 } from "date-fns";
 import { ko } from "date-fns/locale";
 import { Habit, HabitLog } from "@/lib/types";
@@ -71,16 +69,11 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
     }, 0);
   }, [habits, logs, currentMonth]);
 
-  const canGoNext = useMemo(() => {
-    const limit = addYears(new Date(), 1);
-    return isBefore(endOfMonth(currentMonth), limit);
-  }, [currentMonth]);
-
   const weekHeaders = ["월", "화", "수", "목", "금", "토", "일"];
 
   const getIntensityClass = (progress: number) => {
     if (progress === 0) return "bg-muted/10 border-muted/20 text-muted-foreground";
-    if (progress === 100) return "bg-primary border-primary glow-perfect text-primary-foreground";
+    if (progress === 100) return "bg-primary border-primary glow-perfect text-primary-foreground font-black";
     if (progress >= 76) return "bg-primary/80 border-primary/30 text-primary-foreground";
     if (progress >= 51) return "bg-primary/60 border-primary/30 text-primary-foreground";
     if (progress >= 26) return "bg-primary/40 border-primary/30 text-foreground";
@@ -105,7 +98,6 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
             variant="outline" 
             size="icon" 
             onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
-            disabled={!canGoNext}
             className="h-9 w-9 rounded-xl border-border bg-card shadow-sm"
         >
             <ChevronRight className="w-5 h-5 text-foreground" />
@@ -136,14 +128,15 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
                   item.isToday && item.progress !== 100 && "border-primary ring-2 ring-primary/20"
               )}>
                   <span className={cn(
-                    "text-sm font-headline font-black leading-none mb-1",
-                    item.isToday ? "underline decoration-2" : ""
+                    "font-headline leading-none mb-1",
+                    item.progress === 100 ? "text-base" : "text-sm",
+                    item.isToday && item.progress !== 100 ? "underline decoration-2" : ""
                   )}>
                     {format(item.date, 'd')}
                   </span>
                   
                   {item.isCurrentMonth && habits.length > 0 && (
-                      <span className="text-[9px] font-black tracking-tighter">
+                      <span className="text-[9px] font-black tracking-tighter opacity-80">
                           {item.progress}%
                       </span>
                   )}
@@ -160,7 +153,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
           <div className="text-center">
               <p className="text-[10px] font-black text-muted-foreground uppercase mb-1 tracking-wider">이달의 성공</p>
               <p className="text-2xl font-headline font-black text-foreground">
-                  {successDaysCount}<span className="text-sm ml-0.5">회</span>
+                  {successDaysCount}<span className="text-sm ml-0.5">일</span>
               </p>
           </div>
         </div>
