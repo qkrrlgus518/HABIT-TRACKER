@@ -81,7 +81,10 @@ export default function HabitTrackerPage() {
           <div className="flex justify-between items-start mb-6">
             <div className="flex-1 min-w-0">
               <h1 className="text-3xl font-headline font-black text-foreground leading-tight truncate">
-                <span className="text-primary">{displayNickname}</span>의 매일습관 챌린지
+                <span className="text-primary drop-shadow-[0_2px_3px_rgba(0,0,0,0.15)] inline-block mr-1">
+                  {displayNickname}
+                </span>
+                의 매일습관 챌린지
               </h1>
               <p className="text-muted-foreground text-sm font-medium mt-2 italic truncate">
                 " {displayMotto} "
@@ -158,7 +161,7 @@ export default function HabitTrackerPage() {
             </TabsList>
 
             <TabsContent value="daily" className="space-y-4 focus-visible:outline-none">
-              <div className="flex justify-center items-center gap-4 mb-2">
+              <div className="flex justify-between items-center px-2 mb-2">
                   <Button 
                       variant="outline" 
                       size="icon" 
