@@ -121,8 +121,9 @@ export default function HabitTrackerPage() {
                 <div className="grid gap-4 py-4">
                   <div className="space-y-2">
                     <Label htmlFor="nickname">별명</Label>
-                    <Input 
-                      id="nickname" 
+                    <input 
+                      id="nickname"
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
                       value={tempNickname} 
                       onChange={(e) => setTempNickname(e.target.value)} 
                       placeholder="별명을 입력하세요"
@@ -130,8 +131,9 @@ export default function HabitTrackerPage() {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="motto">오늘의 문구 (좌우명)</Label>
-                    <Input 
-                      id="motto" 
+                    <input 
+                      id="motto"
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
                       value={tempMotto} 
                       onChange={(e) => setTempMotto(e.target.value)} 
                       placeholder="나를 자극하는 한마디"

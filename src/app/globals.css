@@ -32,15 +32,15 @@
     --chart-5: 212 97% 85%;
   }
 
-  /* Theme Classes */
-  .theme-red { --primary: 0 90% 90%; --secondary: 0 90% 96%; --primary-foreground: 0 50% 20%; --secondary-foreground: 0 50% 20%; }
-  .theme-orange { --primary: 24 90% 88%; --secondary: 24 90% 95%; --primary-foreground: 24 50% 20%; --secondary-foreground: 24 50% 20%; }
-  .theme-yellow { --primary: 48 90% 88%; --secondary: 48 90% 95%; --primary-foreground: 48 50% 20%; --secondary-foreground: 48 50% 20%; }
-  .theme-green { --primary: 142 70% 88%; --secondary: 142 70% 95%; --primary-foreground: 142 50% 20%; --secondary-foreground: 142 50% 20%; }
-  .theme-blue { --primary: 207 78% 88%; --secondary: 207 78% 95%; --primary-foreground: 222 47% 20%; --secondary-foreground: 222 47% 20%; }
-  .theme-indigo { --primary: 235 80% 90%; --secondary: 235 80% 96%; --primary-foreground: 235 50% 20%; --secondary-foreground: 235 50% 20%; }
-  .theme-purple { --primary: 270 70% 90%; --secondary: 270 70% 96%; --primary-foreground: 270 50% 20%; --secondary-foreground: 270 50% 20%; }
-  .theme-grey { --primary: 210 20% 85%; --secondary: 210 20% 93%; --primary-foreground: 210 20% 20%; --secondary-foreground: 210 20% 20%; }
+  /* Theme Classes - Pastel Palette */
+  .theme-red { --primary: 0 90% 90%; --secondary: 0 90% 96%; --primary-foreground: 0 50% 20%; }
+  .theme-orange { --primary: 24 90% 88%; --secondary: 24 90% 95%; --primary-foreground: 24 50% 20%; }
+  .theme-yellow { --primary: 48 90% 88%; --secondary: 48 90% 95%; --primary-foreground: 48 50% 20%; }
+  .theme-green { --primary: 142 70% 88%; --secondary: 142 70% 95%; --primary-foreground: 142 50% 20%; }
+  .theme-blue { --primary: 207 78% 88%; --secondary: 207 78% 95%; --primary-foreground: 222 47% 20%; }
+  .theme-indigo { --primary: 235 80% 90%; --secondary: 235 80% 96%; --primary-foreground: 235 50% 20%; }
+  .theme-purple { --primary: 270 70% 90%; --secondary: 270 70% 96%; --primary-foreground: 270 50% 20%; }
+  .theme-grey { --primary: 210 20% 85%; --secondary: 210 20% 93%; --primary-foreground: 210 20% 20%; }
 
   .dark {
     --background: 222.2 84% 4.9%;
