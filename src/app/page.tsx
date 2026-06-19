@@ -1,8 +1,7 @@
-
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { format, addDays, subDays, isAfter, isBefore, startOfDay, endOfDay, addYears } from "date-fns";
+import { format, addDays, subDays, isBefore, addYears } from "date-fns";
 import { useHabits } from "@/hooks/use-habits";
 import { ProgressDashboard } from "@/components/habits/ProgressDashboard";
 import { HabitItem } from "@/components/habits/HabitItem";
@@ -43,17 +42,13 @@ export default function HabitTrackerPage() {
     };
   }, [habits, logs, todayStr]);
 
-  const canGoPrev = useMemo(() => {
-    return isAfter(startOfDay(selectedDate), startOfDay(startDate));
-  }, [selectedDate, startDate]);
-
   const canGoNext = useMemo(() => {
-    return isBefore(endOfDay(selectedDate), endOfDay(addYears(new Date(), 1)));
+    return isBefore(selectedDate, addYears(new Date(), 1));
   }, [selectedDate]);
 
   useEffect(() => {
-    setTempNickname(nickname);
-    setTempMotto(motto);
+    setTempNickname(nickname || "나");
+    setTempMotto(motto || "좌우명 입력하기");
   }, [nickname, motto, editProfileOpen]);
 
   const handleProfileSave = () => {
@@ -85,7 +80,7 @@ export default function HabitTrackerPage() {
           <div className="flex justify-between items-start mb-6">
             <div className="flex-1 min-w-0">
               <h1 className="text-3xl font-headline font-black text-foreground leading-tight truncate">
-                <span className="text-primary-foreground">{displayNickname}</span>의 매일습관 챌린지
+                <span className="text-primary">{displayNickname}</span>의 매일습관 챌린지
               </h1>
               <p className="text-muted-foreground text-sm font-medium mt-2 italic truncate">
                 " {displayMotto} "
@@ -160,16 +155,15 @@ export default function HabitTrackerPage() {
             </TabsList>
 
             <TabsContent value="daily" className="space-y-4 focus-visible:outline-none">
-              <div className="flex justify-between items-center mb-2">
+              <div className="flex justify-between items-center mb-2 px-2">
                   <div className="flex items-center gap-2">
                       <Button 
                           variant="outline" 
                           size="icon" 
                           onClick={() => setSelectedDate(subDays(selectedDate, 1))}
-                          disabled={!canGoPrev}
-                          className="h-8 w-8 rounded-full bg-card border-border shadow-sm"
+                          className="h-9 w-9 rounded-xl bg-card border-border shadow-sm"
                       >
-                          <ChevronLeft className="w-4 h-4 text-foreground" />
+                          <ChevronLeft className="w-5 h-5 text-foreground" />
                       </Button>
                       <h3 className="text-xl font-headline font-bold text-foreground">
                           {format(selectedDate, 'M/d 습관')}
@@ -179,9 +173,9 @@ export default function HabitTrackerPage() {
                           size="icon" 
                           onClick={() => setSelectedDate(addDays(selectedDate, 1))}
                           disabled={!canGoNext}
-                          className="h-8 w-8 rounded-full bg-card border-border shadow-sm"
+                          className="h-9 w-9 rounded-xl bg-card border-border shadow-sm"
                       >
-                          <ChevronRight className="w-4 h-4 text-foreground" />
+                          <ChevronRight className="w-5 h-5 text-foreground" />
                       </Button>
                   </div>
                   <Button 
@@ -245,7 +239,7 @@ export default function HabitTrackerPage() {
         </div>
       </footer>
 
-      <HabitForm onAdd={addHabit} />
+      <HabitForm onAdd={addHabit} currentHabitCount={habits.length} />
       <BottomNav currentView={currentView} onViewChange={setCurrentView} />
     </main>
   );

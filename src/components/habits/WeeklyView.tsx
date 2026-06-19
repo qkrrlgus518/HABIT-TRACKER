@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { Habit, HabitLog } from "@/lib/types";
-import { format, startOfWeek, addDays, isSameDay, subWeeks, addWeeks, isBefore, startOfDay, endOfDay, addYears, isAfter } from "date-fns";
+import { format, startOfWeek, addDays, isSameDay, subWeeks, addWeeks, isBefore, addYears } from "date-fns";
 import { ko } from "date-fns/locale";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -24,13 +24,9 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
     return Array.from({ length: 7 }).map((_, i) => addDays(currentWeekStart, i));
   }, [currentWeekStart]);
 
-  const canGoPrev = useMemo(() => {
-    return isAfter(startOfDay(currentWeekStart), startOfDay(startDate));
-  }, [currentWeekStart, startDate]);
-
   const canGoNext = useMemo(() => {
     const limit = addYears(new Date(), 1);
-    return isBefore(endOfDay(currentWeekStart), endOfDay(limit));
+    return isBefore(currentWeekStart, limit);
   }, [currentWeekStart]);
 
   if (habits.length === 0) {
@@ -44,12 +40,11 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center px-2">
           <Button 
             variant="outline" 
             size="icon" 
             onClick={() => setCurrentWeekStart(subWeeks(currentWeekStart, 1))}
-            disabled={!canGoPrev}
             className="h-9 w-9 rounded-xl border-border bg-card shadow-sm"
           >
               <ChevronLeft className="w-5 h-5 text-foreground" />
@@ -103,7 +98,7 @@ export function WeeklyView({ habits, logs, startDate }: WeeklyViewProps) {
                       className={cn(
                         "aspect-square rounded-xl flex items-center justify-center transition-all border-2",
                         isCompleted 
-                          ? "bg-secondary border-transparent shadow-inner" 
+                          ? "bg-primary border-transparent shadow-inner" 
                           : "bg-muted/50 border-muted"
                       )}
                     >

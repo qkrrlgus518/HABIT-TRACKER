@@ -13,9 +13,6 @@ import {
   addMonths,
   subMonths,
   isBefore,
-  isAfter,
-  startOfDay,
-  endOfDay,
   addYears
 } from "date-fns";
 import { ko } from "date-fns/locale";
@@ -59,16 +56,36 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
     });
   }, [habits, logs, currentMonth]);
 
-  const canGoPrev = useMemo(() => {
-    return isAfter(startOfDay(startOfMonth(currentMonth)), startOfDay(challengeStartDate));
-  }, [currentMonth, challengeStartDate]);
+  const successDaysCount = useMemo(() => {
+    const start = startOfMonth(currentMonth);
+    const end = endOfMonth(currentMonth);
+    const days = eachDayOfInterval({ start, end });
+
+    return days.reduce((count, day) => {
+      const dateStr = format(day, 'yyyy-MM-dd');
+      const dailyLogs = logs.filter(l => l.date === dateStr);
+      if (habits.length > 0 && dailyLogs.length === habits.length) {
+        return count + 1;
+      }
+      return count;
+    }, 0);
+  }, [habits, logs, currentMonth]);
 
   const canGoNext = useMemo(() => {
     const limit = addYears(new Date(), 1);
-    return isBefore(endOfDay(endOfMonth(currentMonth)), endOfDay(limit));
+    return isBefore(endOfMonth(currentMonth), limit);
   }, [currentMonth]);
 
   const weekHeaders = ["월", "화", "수", "목", "금", "토", "일"];
+
+  const getIntensityClass = (progress: number) => {
+    if (progress === 0) return "bg-muted/10 border-muted/20 text-muted-foreground";
+    if (progress === 100) return "bg-primary border-primary glow-perfect text-primary-foreground";
+    if (progress >= 76) return "bg-primary/80 border-primary/30 text-primary-foreground";
+    if (progress >= 51) return "bg-primary/60 border-primary/30 text-primary-foreground";
+    if (progress >= 26) return "bg-primary/40 border-primary/30 text-foreground";
+    return "bg-primary/20 border-primary/30 text-foreground";
+  };
 
   return (
     <div className="space-y-6">
@@ -77,7 +94,6 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
             variant="outline" 
             size="icon" 
             onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
-            disabled={!canGoPrev}
             className="h-9 w-9 rounded-xl border-border bg-card shadow-sm"
         >
             <ChevronLeft className="w-5 h-5 text-foreground" />
@@ -116,28 +132,20 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
             >
               <div className={cn(
                   "w-full aspect-square rounded-xl border flex flex-col items-center justify-center relative transition-all duration-300",
-                  item.isCurrentMonth && "border-muted/20 bg-muted/20",
-                  item.isToday && "border-primary bg-secondary/30",
-                  item.progress === 100 && item.isCurrentMonth && "glow-perfect"
+                  item.isCurrentMonth && getIntensityClass(item.progress),
+                  item.isToday && item.progress !== 100 && "border-primary ring-2 ring-primary/20"
               )}>
                   <span className={cn(
                     "text-sm font-headline font-black leading-none mb-1",
-                    item.isToday ? "text-primary" : "text-muted-foreground"
+                    item.isToday ? "underline decoration-2" : ""
                   )}>
                     {format(item.date, 'd')}
                   </span>
                   
                   {item.isCurrentMonth && habits.length > 0 && (
-                      <span className={cn(
-                          "text-[9px] font-black tracking-tighter",
-                          item.progress === 100 ? "text-primary font-black" : "text-muted-foreground"
-                      )}>
+                      <span className="text-[9px] font-black tracking-tighter">
                           {item.progress}%
                       </span>
-                  )}
-                  
-                  {item.progress === 100 && item.isCurrentMonth && (
-                      <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-primary rounded-full shadow-sm" />
                   )}
               </div>
             </div>
@@ -152,10 +160,7 @@ export function MonthlyView({ habits, logs, startDate: challengeStartDate }: Mon
           <div className="text-center">
               <p className="text-[10px] font-black text-muted-foreground uppercase mb-1 tracking-wider">이달의 성공</p>
               <p className="text-2xl font-headline font-black text-foreground">
-                  {logs.filter(l => {
-                      const d = new Date(l.date);
-                      return d.getMonth() === currentMonth.getMonth() && d.getFullYear() === currentMonth.getFullYear();
-                  }).length}<span className="text-sm ml-0.5">회</span>
+                  {successDaysCount}<span className="text-sm ml-0.5">회</span>
               </p>
           </div>
         </div>

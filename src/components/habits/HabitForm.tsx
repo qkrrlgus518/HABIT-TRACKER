@@ -9,12 +9,14 @@ import { Plus } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Habit } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 interface HabitFormProps {
   onAdd?: (name: string, emoji: string) => void;
   onUpdate?: (id: string, name: string, emoji: string) => void;
   initialHabit?: Habit;
   trigger?: React.ReactNode;
+  currentHabitCount?: number;
 }
 
 const EMOJIS = [
@@ -26,10 +28,11 @@ const EMOJIS = [
   "📵", "🚱", "🚭", "🧺", "🏠", "🏢", "🏫", "🎒", "👒", "👔", "👗", "👟"
 ];
 
-export function HabitForm({ onAdd, onUpdate, initialHabit, trigger }: HabitFormProps) {
+export function HabitForm({ onAdd, onUpdate, initialHabit, trigger, currentHabitCount = 0 }: HabitFormProps) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(initialHabit?.name || "");
   const [selectedEmoji, setSelectedEmoji] = useState(initialHabit?.emoji || EMOJIS[0]);
+  const { toast } = useToast();
 
   useEffect(() => {
     if (open && initialHabit) {
@@ -44,12 +47,18 @@ export function HabitForm({ onAdd, onUpdate, initialHabit, trigger }: HabitFormP
     
     if (initialHabit && onUpdate) {
       onUpdate(initialHabit.id, name, selectedEmoji);
+      setOpen(false);
     } else if (onAdd) {
+      if (currentHabitCount >= 10) {
+        alert("습관은 최대 10개까지만 추가할 수 있습니다.");
+        setOpen(false);
+        return;
+      }
       onAdd(name, selectedEmoji);
       setName("");
       setSelectedEmoji(EMOJIS[0]);
+      setOpen(false);
     }
-    setOpen(false);
   };
 
   return (
